@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DSIP Made Simple — Interactive Digital Signal &amp; Image Processing Study Guide</title>
+<meta name="description" content="Learn Digital Signal &amp; Image Processing the easy way. An interactive, visual DSIP study guide for beginners: sampling, quantization, convolution, image kernels, gamma and more — drag, click and watch each concept.">
+<meta name="keywords" content="DSIP, digital signal processing, image processing, sampling, quantization, Nyquist, convolution, image kernels, gamma correction, signal operations, delta function, unit step, interactive study guide, exam prep">
+<meta name="author" content="Jakariya Abbas">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2563eb">
+<link rel="canonical" href="https://dsip-mid.jakariya.eu.org">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232563eb'/%3E%3Cg stroke='white' stroke-width='4' stroke-linecap='round'%3E%3Cline x1='14' y1='44' x2='14' y2='30'/%3E%3Cline x1='26' y1='44' x2='26' y2='18'/%3E%3Cline x1='38' y1='44' x2='38' y2='26'/%3E%3Cline x1='50' y1='44' x2='50' y2='14'/%3E%3C/g%3E%3C/svg%3E">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DSIP Made Simple">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="DSIP Made Simple — Interactive Digital Signal &amp; Image Processing Study Guide">
+<meta property="og:description" content="A visual, interactive DSIP study guide for beginners — sampling, quantization, convolution, image kernels, gamma and more. Drag, click and watch each concept.">
+<meta property="og:url" content="https://dsip-mid.jakariya.eu.org">
+<meta property="og:image" content="https://dsip-mid.jakariya.eu.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DSIP — Visual Interactive Study Guide, by Jakariya Abbas">
+<meta property="article:author" content="Jakariya Abbas">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DSIP Made Simple — Interactive Digital Signal &amp; Image Processing Study Guide">
+<meta name="twitter:description" content="A visual, interactive DSIP study guide for beginners. Drag, click and watch sampling, convolution, kernels, gamma and more.">
+<meta name="twitter:image" content="https://dsip-mid.jakariya.eu.org/og-image.png">
+<meta name="twitter:image:alt" content="DSIP — Visual Interactive Study Guide, by Jakariya Abbas">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "DSIP Made Simple — Interactive Digital Signal & Image Processing Study Guide",
+  "headline": "DSIP Made Simple — Interactive Digital Signal & Image Processing Study Guide",
+  "description": "A visual, interactive study guide that explains Digital Signal & Image Processing for beginners, covering sampling, quantization, convolution, image kernels, intensity transforms and gamma correction with hands-on widgets.",
+  "url": "https://dsip-mid.jakariya.eu.org",
+  "image": "https://dsip-mid.jakariya.eu.org/og-image.png",
+  "inLanguage": "en",
+  "educationalLevel": "Beginner",
+  "learningResourceType": "Interactive study guide",
+  "isAccessibleForFree": true,
+  "keywords": "DSIP, digital signal processing, image processing, sampling, quantization, convolution, image kernels, gamma correction, exam prep",
+  "about": [
+    {"@type": "Thing", "name": "Sampling and Quantization"},
+    {"@type": "Thing", "name": "Discrete Signals and Operations"},
+    {"@type": "Thing", "name": "Convolution"},
+    {"@type": "Thing", "name": "Image Convolution Kernels"},
+    {"@type": "Thing", "name": "Intensity Transforms and Gamma Correction"}
+  ],
+  "author": {"@type": "Person", "name": "Jakariya Abbas"},
+  "creator": {"@type": "Person", "name": "Jakariya Abbas"}
+}
+</script>
+<style>
+:root{
+  --ink:#2b2f33; --muted:#6b7280; --line:#e5e7eb; --bg:#ffffff; --soft:#f7f8fa;
+  --accent:#2563eb; --accentsoft:#eaf1ff; --green:#16a34a; --greensoft:#eaf7ee;
+  --red:#dc2626; --redsoft:#fdecec; --amber:#b45309; --ambersoft:#fef4e5;
+  --mono:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background:var(--bg);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+.layout{display:grid; grid-template-columns:250px 1fr; max-width:1180px; margin:0 auto;}
+nav.toc{
+  position:sticky; top:0; align-self:start; height:100vh; overflow:auto;
+  padding:24px 16px; border-right:1px solid var(--line); font-size:13.5px;
+}
+nav.toc h2{font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 10px;}
+nav.toc details{margin-bottom:2px;}
+nav.toc summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px; padding:5px 6px; border-radius:6px; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink);}
+nav.toc summary::-webkit-details-marker{display:none;}
+nav.toc summary::before{content:"▸"; font-size:10px; color:var(--accent); transition:transform .15s;}
+nav.toc details[open] > summary::before{transform:rotate(90deg);}
+nav.toc summary:hover{background:var(--soft);}
+nav.toc .branch{margin:0 0 4px 9px; padding-left:11px; border-left:1.5px solid var(--line);}
+nav.toc a{display:block; padding:4px 8px; color:var(--ink); text-decoration:none; border-radius:6px; margin-bottom:1px; position:relative;}
+nav.toc a:hover{background:var(--soft);}
+nav.toc a.active{background:var(--accentsoft); color:var(--accent); font-weight:600;}
+nav.toc a.leaf{font-weight:600; margin-top:6px; color:var(--accent);}
+main{padding:28px 40px 120px; min-width:0;}
+header.hero{border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:8px;}
+header.hero h1{font-size:30px; margin:0 0 4px;}
+header.hero p{margin:6px 0 0; color:var(--muted);}
+header.hero .byline{margin:8px 0 0; font-size:14px; color:var(--ink);}
+header.hero .byline strong{color:var(--accent);}
+header.hero .lede{margin:12px 0 0; color:var(--ink); font-size:15px; max-width:70ch;}
+footer.credit{margin-top:60px; border-top:2px solid var(--ink); padding:20px 0 0; font-size:13.5px; color:var(--muted);}
+footer.credit strong{color:var(--ink);}
+footer.credit .name{color:var(--accent); font-weight:600;}
+.howto{background:var(--greensoft); border:1px solid #cbe8d4; color:#14532d; padding:10px 14px; border-radius:8px; font-size:14px; margin:16px 0 8px;}
+section{padding-top:30px; margin-top:14px; border-top:1px solid var(--line);}
+section:first-of-type{border-top:none;}
+section h2{font-size:22px; margin:0 0 4px;}
+section h2 .num{color:var(--accent);}
+section h3{font-size:16px; margin:22px 0 6px;}
+p{margin:10px 0;}
+ul{margin:8px 0; padding-left:22px;}
+li{margin:4px 0;}
+strong{color:#111827;}
+code,.f{font-family:var(--mono); font-size:.92em; color:var(--red); background:var(--redsoft); padding:1px 5px; border-radius:4px;}
+.formula{font-family:var(--mono); background:var(--soft); border:1px solid var(--line); border-left:3px solid var(--accent); padding:10px 14px; border-radius:6px; margin:12px 0; white-space:pre-wrap; font-size:14px; color:#1f2937;}
+.hook{background:var(--greensoft); border:1px solid #cbe8d4; border-left:3px solid var(--green); padding:10px 14px; border-radius:6px; margin:12px 0; font-size:14.5px;}
+.hook b{color:#14532d;}
+.trap{background:var(--ambersoft); border:1px solid #f3dcb0; border-left:3px solid var(--amber); padding:10px 14px; border-radius:6px; margin:12px 0; font-size:14.5px; color:#5b3c0a;}
+.trap b{color:#7c4a09;}
+.example{background:#fbfcfe; border:1px dashed var(--line); padding:12px 14px; border-radius:6px; margin:12px 0; font-size:14.5px;}
+.part{margin:54px 0 6px; padding:16px 0 0; border-top:2px solid var(--ink);}
+.part:first-of-type{margin-top:34px;}
+.part .kicker{font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent);}
+.part h2{font-size:21px; margin:3px 0 2px; border:none; padding:0;}
+.part p{margin:3px 0 0; color:var(--muted); font-size:14px; max-width:72ch;}
+.part + section{border-top:none; padding-top:16px;}
+.ico{width:1em; height:1em; vertical-align:-.14em; margin-right:.3em; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none;}
+.seealso .ico,.trap .ico{opacity:.95;}
+.xref{color:var(--accent); text-decoration:none; border-bottom:1px dotted #b9cdf5; font-weight:500;}
+.xref:hover{border-bottom-style:solid;}
+.seealso{background:#f5f8ff; border:1px solid #dde7fb; border-radius:6px; padding:8px 12px; margin:12px 0; font-size:13.5px; color:var(--muted);}
+.seealso a{color:var(--accent); text-decoration:none; font-weight:600; border-bottom:1px solid #c7d7f7;}
+.seealso a:hover{border-bottom-color:var(--accent);}
+.resources{columns:2; column-gap:28px;}
+.resources .resgroup{break-inside:avoid; margin-bottom:16px;}
+.resources h3{margin:0 0 6px; font-size:14.5px; color:var(--ink);}
+.resources ul{list-style:none; padding:0; margin:0;}
+.resources li{margin:5px 0; font-size:13.5px; line-height:1.45;}
+.resources a{color:var(--accent); text-decoration:none; font-weight:600;}
+.resources a:hover{text-decoration:underline;}
+.resources .src{color:var(--muted); font-weight:400;}
+@media(max-width:820px){.resources{columns:1;}}
+table{border-collapse:collapse; width:100%; margin:12px 0; font-size:14px;}
+th,td{border:1px solid var(--line); padding:7px 10px; text-align:left;}
+th{background:var(--soft); font-weight:600;}
+.widget{border:1px solid var(--line); border-radius:10px; padding:16px; margin:16px 0; background:linear-gradient(180deg,#fcfdff,#f7f9fc);}
+.widget .ctl{display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; margin:10px 0; font-size:13.5px;}
+.widget .ctl label{display:flex; flex-direction:column; gap:3px; min-width:120px;}
+.widget .ctl .v{font-family:var(--mono); color:var(--accent); font-weight:600;}
+.widget input[type=range]{width:160px; accent-color:var(--accent);}
+.widget .btnrow{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0;}
+button.b{font:inherit; font-size:13.5px; padding:6px 12px; border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:7px; cursor:pointer;}
+button.b:hover{background:var(--accentsoft);}
+button.b.active{background:var(--accent); color:#fff;}
+button.b.ghost{border-color:var(--line); color:var(--ink);}
+button.b.ghost:hover{background:var(--soft);}
+.readout{font-family:var(--mono); font-size:13px; background:#0f172a; color:#e2e8f0; padding:10px 12px; border-radius:7px; margin:10px 0; white-space:pre-wrap; overflow:auto;}
+.readout .hi{color:#fbbf24;} .readout .ok{color:#4ade80;} .readout .dim{color:#94a3b8;}
+svg{display:block; max-width:100%; height:auto;}
+.cap{font-size:12.5px; color:var(--muted); margin-top:6px;}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+@media(max-width:820px){
+  .layout{grid-template-columns:1fr;}
+  nav.toc{display:none;}
+  main{padding:20px 18px 80px;}
+  .grid2{grid-template-columns:1fr;}
+}
+@media print{
+  nav.toc{display:none;} .layout{display:block;}
+  .widget{break-inside:avoid;} section{break-inside:avoid-page;}
+  body{font-size:12px;}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" id="toc">
+  <h2>Contents</h2>
+  <details open>
+    <summary>A · Digital Foundations</summary>
+    <div class="branch">
+      <a href="#s1">1 · Digital vs Analog</a>
+      <a href="#s2">2 · Sampling &amp; Quantization</a>
+      <a href="#s3">3 · Frequency &amp; Period</a>
+      <a href="#s4">4 · Bit Depth → Levels</a>
+      <a href="#s5">5 · Images: Pixels &amp; RGB</a>
+    </div>
+  </details>
+  <details open>
+    <summary>B · Signals &amp; Systems</summary>
+    <div class="branch">
+      <a href="#s6">6 · Discrete Signals &amp; Operations</a>
+      <a href="#s7">7 · Delta δ[n]</a>
+      <a href="#s8">8 · Step U[n]</a>
+      <a href="#s9">9 · Feedback &amp; Geometric Series</a>
+    </div>
+  </details>
+  <details open>
+    <summary>C · Convolution &amp; Filtering</summary>
+    <div class="branch">
+      <a href="#s10">10 · Convolution (1-D)</a>
+      <a href="#s11">11 · Image Kernels</a>
+      <a href="#s12">12 · Neuron Weighted Sum</a>
+    </div>
+  </details>
+  <details open>
+    <summary>D · Storage &amp; Data Rates</summary>
+    <div class="branch">
+      <a href="#s13">13 · Audio Data Rate</a>
+      <a href="#s14">14 · Image Size Budget</a>
+    </div>
+  </details>
+  <details open>
+    <summary>E · Image Intensity &amp; Display</summary>
+    <div class="branch">
+      <a href="#s15">15 · Intensity Transform</a>
+      <a href="#s16">16 · Normalization</a>
+      <a href="#s17">17 · Gamma Correction</a>
+      <a href="#s18">18 · Imaging Pipeline</a>
+    </div>
+  </details>
+  <a class="leaf" href="#resources"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Resources</a>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>DSIP — Visual Interactive Study Guide</h1>
+  <p>Digital Signal &amp; Image Processing · drag, click, and watch every concept happen.</p>
+  <p class="byline">Created by <strong>Jakariya Abbas</strong></p>
+  <p class="lede">A beginner-friendly companion to a Digital Signal &amp; Image Processing midterm. It turns the dense topics of a typical DSIP course — sampling, convolution, image kernels, gamma — into pictures you can play with, so the ideas <em>stick</em> before the exam.</p>
+  <div class="howto"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M7 4v16l13-8z"/></svg>This is the exam revision guide turned <b>interactive</b>. Move every slider and press every button — the pictures do the explaining. Works fully offline.</div>
+</header>
+
+<div class="part">
+  <div class="kicker">Part A</div>
+  <h2>Digital Foundations</h2>
+  <p>How continuous reality becomes numbers a computer can store: analog vs digital, sampling, quantization, frequency, bit depth and pixels.</p>
+</div>
+
+<!-- 1 -->
+<section id="s1">
+  <h2><span class="num">1.</span> Digital vs Analog</h2>
+  <p><strong>Analog</strong> = continuous: every in-between value exists (a ramp, a slope — like a real sound wave). <strong>Digital</strong> = discrete: only fixed steps exist (a staircase — you stand on step 1 or 2, never 1.5).</p>
+  <p>A computer can only store digital values, so every real-world signal (sound, light) must be <strong>converted</strong> to digital first. Drag the slider to crush the smooth ramp into steps.</p>
+  <div class="widget" id="w1"></div>
+  <div class="formula">Analog → (sample + quantize) → Digital</div>
+  <div class="hook"><b>Memory hook:</b> Analog = a <b>ramp</b> (every height exists). Digital = a <b>staircase</b> (only fixed heights).</div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2><span class="num">2.</span> Sampling &amp; Quantization <span style="font-size:14px;color:var(--muted)">— the conversion pair</span></h2>
+  <p>These are the <strong>two steps</strong> that turn analog into digital. They are different and act on different axes:</p>
+  <ul>
+    <li><strong>Sampling</strong> = how <strong>often</strong> you measure → acts on the <strong>time</strong> (x) axis. "10 samples per second" = read the value 10 times each second.</li>
+    <li><strong>Quantization</strong> = how <strong>precisely</strong> you record each value → acts on the <strong>amplitude</strong> (y) axis. Snap each reading to the nearest allowed level.</li>
+  </ul>
+  <p>Drag <b>Sample rate</b> to add/remove dots along time. Drag <b>Levels</b> to make the staircase coarse or fine. Watch what happens when the rate gets too low.</p>
+  <div class="widget" id="w2"></div>
+  <div class="formula">Levels = 2^bits        Nyquist: sample rate ≥ 2 × (highest frequency)</div>
+  <p><strong>Why exactly 2×?</strong> A sine wave has two things to pin down each cycle — its peak and its trough — so you need a little more than <em>two</em> samples per cycle to lock onto its true frequency. Sample any slower and several different waves fit the same dots, so the math can no longer tell them apart. This is the <strong>Nyquist–Shannon sampling theorem</strong>: capture everything below half the sample rate (the <em>Nyquist frequency</em>), lose everything above it.</p>
+  <p><strong>What aliasing really is.</strong> A frequency that is too high doesn't just disappear — it <em>folds back</em> and reappears as a lower frequency of <code>f_s − f</code>, impersonating a wave that was never there. You see this everywhere: car wheels that spin backwards on video (the <strong>wagon-wheel effect</strong>), shimmering <strong>moiré</strong> patterns on striped shirts in photos, and it's why CD audio samples at <strong>44.1 kHz</strong> — just over twice the ~20 kHz limit of human hearing. To prevent it, real systems run an <strong>anti-aliasing (low-pass) filter</strong> that removes the too-high frequencies <em>before</em> sampling.</p>
+  <div class="trap"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Exam trap — aliasing:</b> If you sample <b>slower than 2× the fastest wiggle</b>, the dots trace a <i>fake slower wave</i> that was never there. That false wave is <b>aliasing</b>. Below Nyquist you don't just lose detail — you invent wrong data.</div>
+  <div class="hook"><b>Memory hook:</b> Sampling = <b>how often</b> (time). Quantization = <b>how precise</b> (amplitude).</div>
+  <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem" target="_blank" rel="noopener">Nyquist–Shannon theorem (Wikipedia)</a> · <a href="https://www.dspguide.com/ch3.htm" target="_blank" rel="noopener">The Scientist &amp; Engineer's Guide to DSP, ch.3</a></p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2><span class="num">3.</span> Frequency &amp; Period</h2>
+  <ul>
+    <li><strong>Frequency</strong> = how many full cycles per second, in Hertz (Hz).</li>
+    <li><strong>Period</strong> = time for one cycle = <code>1 / frequency</code>.</li>
+  </ul>
+  <p>Why this matters in DSIP: frequency is what <strong>Nyquist (<a class="xref" href="#s2">Section 2</a>) is measured against</strong> — you must sample at least twice the <em>highest</em> frequency present. A faster wave is harder to capture, which is exactly why high-pitched sound and fine image detail need higher sample rates.</p>
+  <p>Drag the frequency. Notice period is just its reciprocal — they move opposite ways.</p>
+  <div class="widget" id="w3"></div>
+  <div class="formula">period = 1 / frequency      e.g. 10 Hz → period = 1/10 = 0.1 s</div>
+  <div class="hook"><b>Memory hook:</b> Faster wave → higher frequency → <b>shorter</b> period. They are reciprocals.</div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2><span class="num">4.</span> Bit Depth → Levels (Accuracy vs Memory)</h2>
+  <p>This is the second half of quantization (<a class="xref" href="#s2">Section 2</a>): the <em>number of levels</em> you snap each sample to is set by the bit depth. Each extra bit <strong>doubles</strong> the number of shades you can store. More levels = smoother, more accurate — but more storage. This is the core trade-off: <strong>Accuracy ↔ Memory</strong>. Too few bits and smooth gradients break into visible stripes (<em>banding</em>) — drag the slider down to 1–2 bits to see it.</p>
+  <div class="widget" id="w4"></div>
+  <table>
+    <tr><th>Bits</th><th>Levels (2^bits)</th><th>Look</th></tr>
+    <tr><td>1</td><td>2</td><td>black / white only</td></tr>
+    <tr><td>3</td><td>8</td><td>visible banding</td></tr>
+    <tr><td>8</td><td>256</td><td>smooth to the eye</td></tr>
+  </table>
+  <div class="hook"><b>Memory hook:</b> Levels = <b>2^bits</b>. 8 bits = 256 shades — the standard for a smooth image.</div>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2><span class="num">5.</span> Images: Pixels, Bit Depth &amp; RGB</h2>
+  <p>An image = a <strong>grid of pixels</strong>. A 4×4 grid = 16 pixels, stored as a 2D matrix.</p>
+  <ul>
+    <li><strong>Grayscale:</strong> each pixel = one value. 3-bit → 2³ = 8 shades, values 0 (black) … 7 (white).</li>
+    <li><strong>Color (RGB):</strong> each pixel = <strong>three</strong> values (Red, Green, Blue), each 0–255. e.g. <code>rgb(128,240,192)</code> = medium red, high green, light blue.</li>
+  </ul>
+  <p>Storage cost follows directly: colour needs <strong>3× the memory</strong> of grayscale because every pixel stores three numbers instead of one. That single fact drives the size calculations in <a class="xref" href="#s14">Section 14</a>.</p>
+  <p>Drag the three sliders to mix a color. Click any cell in the grid to paint it.</p>
+  <div class="widget" id="w5"></div>
+  <div class="hook"><b>Memory hook:</b> Grayscale = 1 number per pixel. RGB = 3 numbers per pixel (0–255 each).</div>
+</section>
+
+<div class="part">
+  <div class="kicker">Part B</div>
+  <h2>Signals &amp; Systems</h2>
+  <p>The language of discrete signals and the two building blocks — the impulse δ[n] and the step U[n] — plus feedback, the idea behind every echo and filter.</p>
+</div>
+
+<!-- 6 -->
+<section id="s6">
+  <h2><span class="num">6.</span> Discrete Signals &amp; Operations</h2>
+  <p>Continuous uses round brackets <code>x → f(x) = y</code>. Discrete uses square brackets <code>n → f[n]</code>, where <strong>n</strong> = the sample index (often time) and <strong>f[n]</strong> = the amplitude at that sample. No values exist between whole <code>n</code>.</p>
+  <div class="hook"><b>Golden rule:</b> <b>Inside</b> the bracket changes the <b>X-axis</b> (time/position). <b>Outside</b> the bracket changes the <b>Y-axis</b> (amplitude).</div>
+  <p>Pick an operation and compare the original (grey) to the result (blue).</p>
+  <div class="widget" id="w6"></div>
+  <table>
+    <tr><th>Operation</th><th>Effect</th></tr>
+    <tr><td><code>f[n−2]</code></td><td>shift <b>right</b> (minus = right)</td></tr>
+    <tr><td><code>f[n+2]</code></td><td>shift <b>left</b> (plus = left)</td></tr>
+    <tr><td><code>f[2n]</code></td><td>compress / squeeze</td></tr>
+    <tr><td><code>f[n/2]</code></td><td>stretch / spread out</td></tr>
+    <tr><td><code>f[−n]</code></td><td>flip (mirror on Y-axis)</td></tr>
+    <tr><td><code>2·f[n]</code></td><td>amplify (taller — outside bracket)</td></tr>
+  </table>
+  <div class="trap"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Exam trap:</b> <code>f[n−2]</code> shifts <b>right</b>, not left. Minus inside = delay = move toward larger n.</div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2><span class="num">7.</span> Unit Sample / Delta Signal δ[n]</h2>
+  <p>A single spike at 0 — the simplest possible signal, and the building block of <strong>every</strong> signal.</p>
+  <div class="formula">δ[n] = 1  when n = 0
+δ[n] = 0  otherwise</div>
+  <p>Any signal can be written as a sum of <strong>shifted, scaled</strong> deltas. Add some below and watch the composite signal appear.</p>
+  <div class="widget" id="w7"></div>
+  <div class="example">Example from the notes: <code>δ[n+1] + 3δ[n] + δ[n−1] + (−2)δ[n−2]</code> — each term is one spike at a position, scaled by a number. Press the preset to load it.</div>
+  <p>This "every signal is a stack of shifted spikes" idea is the <strong>building-block (sifting) property</strong>, and it is what makes the delta so important. Picture a signal as a row of values; each value is simply one impulse sitting at that index, scaled by that value. So <em>any</em> input is just a weighted sum of deltas.</p>
+  <p>Now the payoff: if a system is linear and time-invariant, feeding it one impulse gives a fixed output called the <strong>impulse response</strong> <code>h[n]</code>. Because the input is a sum of shifted impulses, the output is the same sum of shifted impulse responses. Measure how the system answers a single spike and you can predict its answer to <em>everything</em> — that summation <em>is</em> convolution (<a class="xref" href="#s10">Section 10</a>).</p>
+  <div class="hook"><b>Why it matters:</b> If you know how a system reacts to <b>one</b> spike, you can predict its output for <b>any</b> input. That reaction is the <i>impulse response</i> — the heart of convolution (<a class="xref" href="#s10">Section 10</a>).</div>
+  <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/" target="_blank" rel="noopener">MIT OCW 6.003 — Signals &amp; Systems</a> · <a href="https://en.wikipedia.org/wiki/Dirac_delta_function" target="_blank" rel="noopener">Impulse / Dirac delta (Wikipedia)</a></p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2><span class="num">8.</span> Step Signal U[n]</h2>
+  <p>A signal that is "off," then turns <strong>on and stays on</strong>.</p>
+  <div class="formula">U[n] = 0  when n &lt; 0
+U[n] = 1  when n ≥ 0</div>
+  <p>Two key relationships connect the step to the delta:</p>
+  <div class="widget" id="w8"></div>
+  <div class="formula">U[n] = δ[n] + δ[n−1] + δ[n−2] + …   (a step = sum of all deltas from 0 onward)
+U[n] − U[n−1] = δ[n]                (the difference of a step = one spike)</div>
+  <p>These two lines are the discrete version of <strong>integration and differentiation</strong>. A <em>running sum</em> of impulses keeps adding 1 from n=0 onward, building the flat plateau of the step (like integrating). The <em>first difference</em> — this sample minus the previous one — is zero everywhere the step is flat and jumps to 1 only at the single instant it switches on, handing the impulse back (like differentiating). Summing and differencing are inverse operations, which is exactly why δ and U are inverses of each other.</p>
+  <div class="hook"><b>Memory hook:</b> Add up deltas → you get a step. Take the difference of a step → you get back one delta.</div>
+  <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://en.wikipedia.org/wiki/Heaviside_step_function" target="_blank" rel="noopener">Unit step function (Wikipedia)</a></p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2><span class="num">9.</span> Feedback Loop &amp; Geometric Series</h2>
+  <p>A feedback system feeds its output back into its input, multiplied by a relay factor <strong>R</strong>. The input keeps echoing back, each time smaller — like sound echoing in a room.</p>
+  <div class="formula">x + Y·R = Y   →   Y(1 − R) = x   →   Y = x / (1 − R) = x·(1 + R + R² + R³ + …)</div>
+  <p>Drag <b>R</b>. The bars are successive echoes; the running total converges to <code>x/(1−R)</code>.</p>
+  <div class="widget" id="w9"></div>
+  <p><strong>Where the formula comes from.</strong> The output is the input plus a delayed copy of itself: <code>Y = x + R·Y</code>. Collect the Y terms — <code>Y − R·Y = x</code>, so <code>Y(1 − R) = x</code> — and divide to get <code>Y = x/(1 − R)</code>. Expanding <code>1/(1−R)</code> as the geometric series shows the same answer as a stack of fading echoes: the original, then R as loud, then R², and so on forever.</p>
+  <p>This is a real <strong>IIR (infinite impulse response)</strong> filter — the maths behind digital <strong>echo and reverb</strong>. A single input click comes back an infinite number of times, each quieter than the last, because the output is fed back in. It only stays stable while each echo is smaller than the one before.</p>
+  <div class="trap"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Exam trap:</b> The series only settles (converges) when <b>|R| &lt; 1</b>. If R ≥ 1 the echoes grow forever — the system blows up (unstable).</div>
+  <div class="hook"><b>Memory hook:</b> <code>1/(1−R) = 1 + R + R² + …</code> — the geometric series. Closer R is to 1, the louder the total echo.</div>
+  <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://en.wikipedia.org/wiki/Geometric_series" target="_blank" rel="noopener">Geometric series (Wikipedia)</a> · <a href="https://en.wikipedia.org/wiki/Infinite_impulse_response" target="_blank" rel="noopener">IIR filters (Wikipedia)</a></p>
+</section>
+
+<div class="part">
+  <div class="kicker">Part C</div>
+  <h2>Convolution &amp; Filtering</h2>
+  <p>The single operation behind blur, sharpen, edge-detection and neural networks: slide a small filter over a signal or image and combine.</p>
+</div>
+
+<!-- 10 -->
+<section id="s10">
+  <h2><span class="num">10.</span> Convolution (the core concept)</h2>
+  <p><strong>Convolution = slide one signal over another and measure how much they overlap at each position.</strong> It's how every filter — blur, sharpen, edge-detect, and every conv-net layer — actually works.</p>
+  <div class="formula">Continuous:  (f * g)(t) = ∫ f(τ)·g(t − τ) dτ
+Discrete:    y[n] = Σ x[k]·h[n − k]      x = input,  h = kernel/filter,  y = output</div>
+  <p>The intuition: at each position, the kernel asks <em>“how much of my shape is present in the signal right here?”</em> Line the two up, multiply point-by-point, add it all into one number, then shift by one and repeat. Where the signal locally matches the kernel the sum is large; where it doesn't, the products cancel toward zero. That single multiply-and-add, swept across every position, is the whole operation.</p>
+  <p>Press <b>Step <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none;margin:0 0 0 .15em"><path d="M7 4v16l13-8z"/></svg></b> to slide the flipped kernel one position at a time. Each output value is the sum of the aligned products.</p>
+  <div class="widget" id="w10"></div>
+  <div class="trap"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Why the kernel "flips":</b> the <code>h[n−k]</code> term reverses the kernel by 180° before sliding (note the minus). The flip is what makes convolution <b>commutative</b> (<code>f∗g = g∗f</code>) and associative — the properties that let filters be reordered and combined. Slide <i>without</i> flipping and you get <b>cross-correlation</b> instead; that's actually what deep-learning "conv" layers compute, and it doesn't matter there because the kernel weights are learned (they'd just learn the mirror). For the symmetric kernels of <a class="xref" href="#s11">Section 11</a> the flip changes nothing — but the exam loves to ask <i>why</i> it's there.</div>
+  <p><strong>Edges:</strong> near the start and end the kernel hangs off the signal, so you must decide what's "outside" — pad with zeros, repeat the edge value, or wrap around. Different choices give slightly different border pixels.</p>
+  <h3>Fast trick — the diagonal table</h3>
+  <p>Convolving two short lists = multiplying polynomials. Build a multiply table, then sum the diagonals.</p>
+  <div class="widget" id="w10b"></div>
+  <div class="example">Convolve <code>[1,2,3] * [4,5,6]</code> → diagonals 4 · (5+8) · (6+10+12) · (15+12) · 18 → <code>[4, 13, 28, 27, 18]</code>.</div>
+  <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://www.youtube.com/watch?v=KuXjwB4LzSA" target="_blank" rel="noopener">3Blue1Brown — “But what is a convolution?”</a> · <a href="https://en.wikipedia.org/wiki/Convolution" target="_blank" rel="noopener">Convolution (Wikipedia)</a></p>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2><span class="num">11.</span> Image Convolution Kernels (blur / sharpen / edge)</h2>
+  <p>A 2-D kernel is a tiny weight grid swept over every pixel. At each spot, multiply the 3×3 neighborhood by the weights and add them up — that sum is the new center pixel. Pick a kernel and <b>hover</b> any output cell to see its math.</p>
+  <div class="widget" id="w11"></div>
+  <div class="grid2">
+    <div class="formula">Blur (Gaussian, ×1/16):
+ 1 2 1
+ 2 4 2
+ 1 2 1</div>
+    <div class="formula">Sharpen:
+ 0 −1  0
+−1  5 −1
+ 0 −1  0</div>
+  </div>
+  <div class="formula">Edge detect (Laplacian):
+ 0 −1  0
+−1  4 −1
+ 0 −1  0</div>
+  <div class="example">From the notes — a flat patch (all 100) through the edge kernel: <code>(−1·100)·4 + (4·100) = −400 + 400 = 0</code> → flat areas vanish. The sharpen kernel on the same patch: <code>−400 + 500 = 100</code> → the pixel survives (5 in the center instead of 4).</div>
+  <p><strong>Read the weights to predict the effect.</strong> When the weights <strong>sum to 1</strong>, a flat region keeps its brightness — the kernel is just a weighted average (blur). When they <strong>sum to 0</strong>, flat regions cancel to black and only places where neighbours <em>differ</em> — edges — survive. Sharpening is "original + a dose of the edges," which is why its centre weight is bumped to 5 instead of 4.</p>
+  <p>Two practical notes: at the image border the 3×3 window hangs off the edge, so you <strong>pad</strong> (repeat or zero the missing pixels) — here we repeat the edge. And the Gaussian blur is <strong>separable</strong>: a 2-D blur equals a 1-D blur across rows followed by a 1-D blur down columns, which is far cheaper to compute than the full grid.</p>
+  <div class="hook"><b>Memory hook:</b> Kernel weights <b>sum to 1</b> → brightness preserved (blur). Sum to <b>0</b> → flat areas go black, only edges remain (edge-detect).</div>
+  <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://setosa.io/ev/image-kernels/" target="_blank" rel="noopener">Explained Visually — Image Kernels</a> · <a href="https://cs231n.github.io/convolutional-networks/" target="_blank" rel="noopener">Stanford CS231n — Convolutional Networks</a></p>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2><span class="num">12.</span> Neuron = Weighted Sum</h2>
+  <p>A single neuron does exactly what a convolution tap (<a class="xref" href="#s10">Section 10</a>) does: multiply each input by a learned weight, add them up, add a bias. Stack these and you get a neural network; slide a tiny one over an image and you get a <strong>convolutional</strong> network. This is the link between classic DSIP and modern AI image processing: the hand-designed kernels of <a class="xref" href="#s11">Section 11</a> become weights the network <em>learns</em> for itself.</p>
+  <div class="formula">output = Σ (Wᵢ · Xᵢ) + b</div>
+  <div class="widget" id="w12"></div>
+  <div class="hook"><b>Memory hook:</b> Convolution kernel ≈ a neuron's weights slid across the image. Same multiply-add, repeated everywhere.</div>
+</section>
+
+<div class="part">
+  <div class="kicker">Part D</div>
+  <h2>Storage &amp; Data Rates</h2>
+  <p>Putting sampling and bit depth together to answer the practical exam question: how many bytes does this audio or image actually cost?</p>
+</div>
+
+<!-- 13 -->
+<section id="s13">
+  <h2><span class="num">13.</span> Audio Data-Rate Calculator</h2>
+  <p>Storage per second = samples/sec × bytes/sample. Slide the controls to see the cost.</p>
+  <div class="widget" id="w13"></div>
+  <div class="formula">bytes/sec = sample_rate × (bits ÷ 8)
+8000 samples × 16 bit = 8000 × 2 bytes = 16 KB/s
+8000 samples × 8 bit  = 8000 × 1 byte  = 8 KB/s</div>
+  <div class="hook"><b>Memory hook:</b> Halve the bit depth → halve the file. Same for the sample rate.</div>
+</section>
+
+<!-- 14 -->
+<section id="s14">
+  <h2><span class="num">14.</span> Image Size / Bit-Budget Calculator</h2>
+  <p>An RGB image needs width × height × 3 values. Given a fixed byte budget, how many bits per value can you afford?</p>
+  <div class="widget" id="w14"></div>
+  <div class="formula">values = W × H × channels
+640 × 480 × 3 = 921,600 values
+budget 256,000 bytes × 8 = 2,048,000 bits
+2,048,000 ÷ 921,600 ≈ 2.22 → 2 bits per value</div>
+  <div class="hook"><b>Memory hook:</b> Always convert <b>bytes → bits</b> (×8) before dividing by the number of values.</div>
+</section>
+
+<div class="part">
+  <div class="kicker">Part E</div>
+  <h2>Image Intensity &amp; Display</h2>
+  <p>Remapping pixel brightness — point operations, normalization and gamma — and where every topic sits on the camera-to-eye pipeline.</p>
+</div>
+
+<!-- 15 -->
+<section id="s15">
+  <h2><span class="num">15.</span> Intensity Transform S = T(r)</h2>
+  <p>These are <strong>point operations</strong>: each pixel's new value depends only on its own old intensity <code>r</code>, run through a transfer function <code>T</code> — neighbours are ignored (unlike the kernels of <a class="xref" href="#s11">Section 11</a>). The shape of the curve <em>is</em> the operation. Pick a preset and read the shape.</p>
+  <p>Beyond the linear presets below, two non-linear curves are exam favourites. A <strong>log transform</strong> <code>S = c·log(1 + r)</code> stretches the dark end and compresses the bright end, pulling faint detail out of shadows. A <strong>power-law (gamma) transform</strong> <code>S = c·r^γ</code> does the same job with a tunable strength — and is exactly the gamma curve of <a class="xref" href="#s17">Section 17</a>. Stretching a narrow band of inputs across the full output range is called <strong>contrast stretching</strong>.</p>
+  <div class="widget" id="w15"></div>
+  <table>
+    <tr><th>Preset</th><th>T(r)</th><th>Effect</th></tr>
+    <tr><td>Brighten</td><td>S = r + k</td><td>shifts curve up</td></tr>
+    <tr><td>Contrast</td><td>S = (r − mid)·g + mid</td><td>steeper slope</td></tr>
+    <tr><td>Negative</td><td>S = max − r</td><td>flips the curve</td></tr>
+  </table>
+  <div class="hook"><b>Memory hook:</b> The <b>slope</b> of T is contrast; the <b>vertical shift</b> is brightness; a <b>downhill</b> line is a negative.</div>
+  <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://en.wikipedia.org/wiki/Histogram_equalization" target="_blank" rel="noopener">Histogram equalization (Wikipedia)</a> · <a href="https://www.imageprocessingplace.com/" target="_blank" rel="noopener">Gonzalez &amp; Woods — Digital Image Processing (ch.3)</a></p>
+</section>
+
+<!-- 16 -->
+<section id="s16">
+  <h2><span class="num">16.</span> Normalization / Requantization</h2>
+  <p>Stretch any range of raw values into a clean 0 … (2^bit − 1) range — used to fit data into a fixed bit depth.</p>
+  <div class="formula">S = ((f − f_min) / (f_max − f_min)) × (2^bit − 1)</div>
+  <p>This is <strong>min–max contrast stretching</strong>: find the darkest and brightest values actually present, map the darkest to 0 and the brightest to the maximum, and spread everything in between. A washed-out image whose values only span 90–160 gets re-stretched across the full 0–255, restoring punch. It's also how you re-fit data into a chosen <strong>bit depth</strong> (<a class="xref" href="#s4">Section 4</a>) — the <code>2^bit − 1</code> term sets the new ceiling. The "min" and "max" usually come from reading the image's <strong>histogram</strong>.</p>
+  <p>Drag a raw value and the output range; see where it lands.</p>
+  <div class="widget" id="w16"></div>
+  <div class="hook"><b>Memory hook:</b> Subtract the min, divide by the span (0–1), then scale up to the new max. "Shift, squeeze, stretch."</div>
+  <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://en.wikipedia.org/wiki/Normalization_(image_processing)" target="_blank" rel="noopener">Image normalization (Wikipedia)</a></p>
+</section>
+
+<!-- 17 -->
+<section id="s17">
+  <h2><span class="num">17.</span> Gamma Correction</h2>
+  <p>Displays and eyes are non-linear, so intensities are reshaped by a power curve before display. Drag γ and watch both the curve and the gradient strip change.</p>
+  <div class="formula">S = a · r^(1/γ)      (r normalized to 0…1)</div>
+  <div class="widget" id="w17"></div>
+  <p><strong>The real reason gamma exists.</strong> Human vision is far more sensitive to changes in <em>dark</em> tones than bright ones — doubling a dim light is very noticeable; doubling an already-bright one barely registers. If you stored brightness with evenly-spaced steps (linear), you'd waste most of your codes on highlights the eye can't tell apart, while the shadows — where the eye is fussy — would show ugly <strong>banding</strong>.</p>
+  <p>So images are saved with an <strong>encoding gamma of about 1/2.2 (≈ 0.45)</strong>, which packs <em>more</em> code values into the dark region where they're needed; the display then applies the inverse <strong>decoding gamma of about 2.2</strong> to recover true light output. The two cancel, and the limited 8 bits are spent where your eye actually cares. The common <strong>sRGB</strong> standard follows roughly a 2.2 curve (with a small linear segment near black). That's why the exponent is <code>1/γ</code>, not <code>γ</code> — you're pre-distorting to undo the display.</p>
+  <div class="hook"><b>Memory hook:</b> γ &gt; 1 brightens mid-tones (curve bulges up); γ &lt; 1 darkens them. γ = 1 is a straight line (no change). Encode at ≈1/2.2, the screen decodes at ≈2.2 — they cancel.</div>
+  <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://www.cambridgeincolour.com/tutorials/gamma-correction.htm" target="_blank" rel="noopener">Cambridge in Colour — Understanding Gamma</a> · <a href="https://en.wikipedia.org/wiki/Gamma_correction" target="_blank" rel="noopener">Gamma correction (Wikipedia)</a></p>
+</section>
+
+<!-- 18 -->
+<section id="s18">
+  <h2><span class="num">18.</span> The Imaging Pipeline</h2>
+  <p>Every concept above lives somewhere on this path from scene to perception. Use it as a one-glance revision map: if you can place each topic on the pipeline and say <em>why</em> it happens there, you understand the course.</p>
+  <div class="widget" id="w18"></div>
+  <div class="hook"><b>Big picture:</b> Sampling &amp; quantization happen at the <b>camera</b> (<a class="xref" href="#s2">Section 2</a>); bit-depth/compression at <b>store</b> (<a class="xref" href="#s4">Section 4</a>, <a class="xref" href="#s14">Section 14</a>); gamma at <b>display</b> (<a class="xref" href="#s17">Section 17</a>); and the non-linear <b>eye</b> is why gamma exists at all.</div>
+</section>
+
+<div class="part">
+  <div class="kicker">Resources</div>
+  <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go Deeper — Curated Study Links</h2>
+  <p>Reputable, mostly-free sources to take each topic further. Links open in a new tab.</p>
+</div>
+
+<section id="resources">
+  <div class="resources">
+    <div class="resgroup">
+      <h3>Sampling, Nyquist &amp; Aliasing</h3>
+      <ul>
+        <li><a href="https://www.dspguide.com/ch3.htm" target="_blank" rel="noopener">The Scientist &amp; Engineer's Guide to DSP — ch.3</a> <span class="src">· free book, Steven W. Smith</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem" target="_blank" rel="noopener">Nyquist–Shannon sampling theorem</a> <span class="src">· Wikipedia</span></li>
+        <li><a href="https://www.dsprelated.com/foundations/sampling.php" target="_blank" rel="noopener">Sampling &amp; Aliasing, explained visually</a> <span class="src">· DSPRelated</span></li>
+      </ul>
+    </div>
+    <div class="resgroup">
+      <h3>Signals &amp; Systems</h3>
+      <ul>
+        <li><a href="https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/" target="_blank" rel="noopener">MIT OpenCourseWare 6.003 — Signals &amp; Systems</a> <span class="src">· full course</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Dirac_delta_function" target="_blank" rel="noopener">Impulse / Dirac delta function</a> <span class="src">· Wikipedia</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Geometric_series" target="_blank" rel="noopener">Geometric series</a> <span class="src">· Wikipedia</span></li>
+      </ul>
+    </div>
+    <div class="resgroup">
+      <h3>Convolution &amp; Kernels</h3>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=KuXjwB4LzSA" target="_blank" rel="noopener">3Blue1Brown — “But what is a convolution?”</a> <span class="src">· video</span></li>
+        <li><a href="https://cs231n.github.io/convolutional-networks/" target="_blank" rel="noopener">Stanford CS231n — Convolutional Networks</a> <span class="src">· course notes</span></li>
+        <li><a href="https://setosa.io/ev/image-kernels/" target="_blank" rel="noopener">Explained Visually — Image Kernels</a> <span class="src">· interactive</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Kernel_(image_processing)" target="_blank" rel="noopener">Kernel (image processing)</a> <span class="src">· Wikipedia</span></li>
+      </ul>
+    </div>
+    <div class="resgroup">
+      <h3>Image Intensity &amp; Gamma</h3>
+      <ul>
+        <li><a href="https://www.cambridgeincolour.com/tutorials/gamma-correction.htm" target="_blank" rel="noopener">Understanding Gamma Correction</a> <span class="src">· Cambridge in Colour</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Gamma_correction" target="_blank" rel="noopener">Gamma correction</a> <span class="src">· Wikipedia</span></li>
+        <li><a href="https://www.imageprocessingplace.com/" target="_blank" rel="noopener">Gonzalez &amp; Woods — Digital Image Processing</a> <span class="src">· textbook companion</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="credit">
+  <p><strong>DSIP — Visual Interactive Study Guide.</strong> An interactive companion to Digital Signal &amp; Image Processing midterm notes — built to make the hard topics click for beginners.</p>
+  <p>Created by <span class="name">Jakariya Abbas</span> · 2026 · Free to use and share.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+"use strict";
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);if(attrs)for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function svg(parent,w,h){const s=el("svg",{viewBox:"0 0 "+w+" "+h,width:w,height:h,style:"max-width:100%;height:auto"},parent);return s;}
+function clamp(v,a,b){return v<a?a:v>b?b:v;}
+function lerp(a,b,t){return a+(b-a)*t;}
+function line(p,x1,y1,x2,y2,stroke,sw){return el("line",{x1,y1,x2,y2,stroke,"stroke-width":sw||1},p);}
+function txt(p,x,y,s,opt){const t=el("text",Object.assign({x,y,"font-size":12,fill:"#374151","font-family":"sans-serif"},opt||{}),p);t.textContent=s;return t;}
+function axes(p,x0,y0,w,h){line(p,x0,y0,x0+w,y0,"#9ca3af",1.5);line(p,x0,y0,x0,y0-h,"#9ca3af",1.5);}
+function slider(parent,label,min,max,step,val,fmt,cb){
+  const wrap=document.createElement("label");
+  const cap=document.createElement("span");cap.textContent=label;
+  const val_=document.createElement("span");val_.className="v";
+  const inp=document.createElement("input");inp.type="range";inp.min=min;inp.max=max;inp.step=step;inp.value=val;
+  cap.appendChild(document.createTextNode(" "));cap.appendChild(val_);
+  function upd(){val_.textContent=fmt(+inp.value);cb(+inp.value);}
+  inp.addEventListener("input",upd);
+  wrap.appendChild(cap);wrap.appendChild(inp);parent.appendChild(wrap);
+  upd();return inp;
+}
+function ctlRow(parent){const d=document.createElement("div");d.className="ctl";parent.appendChild(d);return d;}
+function btn(parent,label,cb,cls){const b=document.createElement("button");b.className="b "+(cls||"");b.textContent=label;b.addEventListener("click",()=>cb(b));parent.appendChild(b);return b;}
+function btnrow(parent){const d=document.createElement("div");d.className="btnrow";parent.appendChild(d);return d;}
+function readout(parent){const d=document.createElement("div");d.className="readout";parent.appendChild(d);return d;}
+function stem(p,x,y,baseY,r,color){line(p,x,baseY,x,y,color,2);el("circle",{cx:x,cy:y,r:r||3.5,fill:color},p);}
+
+/* 1 — Digital vs Analog */
+(function(){const host=document.getElementById("w1");const W=560,H=200;const s=svg(host,W,H);
+ const x0=40,y0=170,w=480,h=130;
+ function draw(levels){s.innerHTML="";axes(s,x0,y0,w,h);
+  el("path",{d:rampPath(false),fill:"none",stroke:"#9ca3af","stroke-width":2,"stroke-dasharray":"4 3"},s);
+  el("path",{d:rampPath(true,levels),fill:"none",stroke:"#2563eb","stroke-width":2.5},s);
+  txt(s,x0+w-150,28,"analog ramp (grey)",{fill:"#6b7280"});
+  txt(s,x0+w-150,46,"digital steps (blue)",{fill:"#2563eb"});
+  txt(s,x0+w/2-30,y0+22,"time →");}
+ function rampPath(quant,levels){let d="";for(let i=0;i<=480;i++){const t=i/480;let val=t;if(quant){val=Math.round(t*(levels-1))/(levels-1);}const X=x0+i,Y=y0-val*h;d+=(i===0?"M":"L")+X+" "+Y+" ";}return d;}
+ const c=ctlRow(host);slider(c,"Levels:",2,16,1,4,v=>v+" ("+Math.round(Math.log2(v)*10)/10+" bits)",draw);
+ const cap=document.createElement("div");cap.className="cap";cap.textContent="Fewer levels → coarser staircase. The grey ramp is the original analog signal.";host.appendChild(cap);
+})();
+
+/* 2 — Sampling & Quantization */
+(function(){const host=document.getElementById("w2");const W=580,H=360;const s=svg(host,W,H);
+ const x0=40,wpx=500;
+ const topY=120,topH=90;     // continuous + samples
+ const botY=320,botH=90;     // quantized staircase
+ const freq=3;               // cycles across the window
+ function wave(t){return 0.5+0.42*Math.sin(2*Math.PI*freq*t);}
+ function draw(rate,levels){s.innerHTML="";
+  axes(s,x0,topY,wpx,topH);axes(s,x0,botY,wpx,botH);
+  txt(s,x0,topY-topH-8,"Sampling (dots on time axis)",{"font-weight":"bold",fill:"#111827"});
+  txt(s,x0,botY-botH-8,"Quantization (staircase on amplitude axis)",{"font-weight":"bold",fill:"#111827"});
+  // continuous wave
+  let d="";for(let i=0;i<=wpx;i++){const t=i/wpx;d+=(i===0?"M":"L")+(x0+i)+" "+(topY-wave(t)*topH)+" ";}
+  el("path",{d,fill:"none",stroke:"#9ca3af","stroke-width":2},s);
+  // samples
+  const N=rate;const pts=[];
+  for(let k=0;k<=N;k++){const t=k/N;const X=x0+t*wpx;const yv=wave(t);const Y=topY-yv*topH;
+    line(s,X,topY,X,Y,"#2563eb",1.2);el("circle",{cx:X,cy:Y,r:3.6,fill:"#2563eb"},s);pts.push([t,yv]);}
+  // alias detection
+  const nyq=2*freq;const aliased=N<nyq;
+  // reconstructed line through samples (top)
+  let r="";pts.forEach((p,i)=>{r+=(i===0?"M":"L")+(x0+p[0]*wpx)+" "+(topY-p[1]*topH)+" ";});
+  el("path",{d:r,fill:"none",stroke:aliased?"#dc2626":"#16a34a","stroke-width":1.6,"stroke-dasharray":"5 3"},s);
+  // quantized staircase (bottom): sample then snap to levels
+  let q="";const M=Math.max(N,60);
+  for(let i=0;i<=M;i++){const t=i/M;const sampT=Math.round(t*N)/N;const yv=wave(sampT);
+    const lvl=Math.round(yv*(levels-1))/(levels-1);const X=x0+t*wpx;const Y=botY-lvl*botH;
+    q+=(i===0?"M":"L")+X+" "+Y+" ";}
+  el("path",{d:q,fill:"none",stroke:"#7c3aed","stroke-width":2},s);
+  // level guides
+  for(let l=0;l<levels;l++){const Y=botY-(l/(levels-1))*botH;line(s,x0,Y,x0+wpx,Y,"#ede9fe",1);}
+  const r2=readout(host);
+  r2.innerHTML="rate = <span class='hi'>"+N+"</span> samples   ·   Nyquist needs ≥ <span class='hi'>"+nyq+"</span>   ·   levels = <span class='hi'>"+levels+"</span> ("+(Math.round(Math.log2(levels)*10)/10)+" bits)\n"
+    +(aliased?"<span class='hi'>[!] ALIASING</span> — too few samples: the dashed line is a FAKE slower wave."
+            :"<span class='ok'>✓ above Nyquist</span> — the dashed reconstruction follows the true wave.");
+  // keep one readout only
+  const ros=host.querySelectorAll(".readout");for(let i=0;i<ros.length-1;i++)ros[i].remove();
+ }
+ const c=ctlRow(host);
+ let R=8,L=8;
+ slider(c,"Sample rate:",2,40,1,R,v=>v+"/win",v=>{R=v;draw(R,L);});
+ slider(c,"Levels (2^bits):",2,32,1,L,v=>v+"",v=>{L=v;draw(R,L);});
+ draw(R,L);
+})();
+
+/* 3 — Frequency & Period */
+(function(){const host=document.getElementById("w3");const W=560,H=200;const s=svg(host,W,H);
+ const x0=40,y0=100,wpx=480,amp=70;
+ function draw(f){s.innerHTML="";line(s,x0,y0,x0+wpx,y0,"#d1d5db",1);
+  let d="";for(let i=0;i<=wpx;i++){const t=i/wpx;d+=(i===0?"M":"L")+(x0+i)+" "+(y0-amp*Math.sin(2*Math.PI*f*t))+" ";}
+  el("path",{d,fill:"none",stroke:"#2563eb","stroke-width":2.5},s);
+  // mark one period
+  const pw=wpx/f;line(s,x0,y0+amp+10,x0+pw,y0+amp+10,"#16a34a",2);
+  txt(s,x0+pw/2-22,y0+amp+26,"1 period",{fill:"#16a34a"});}
+ const c=ctlRow(host);slider(c,"Frequency:",1,12,1,3,v=>v+" Hz",f=>{draw(f);
+   const r=host.querySelector(".readout")||readout(host);
+   r.innerHTML="frequency = <span class='hi'>"+f+" Hz</span>   →   period = 1/"+f+" = <span class='ok'>"+(Math.round(1000/f)/1000)+" s</span>";});
+})();
+
+/* 4 — Bit depth gradient */
+(function(){const host=document.getElementById("w4");const cvs=document.createElement("canvas");
+ cvs.width=520;cvs.height=70;cvs.style.maxWidth="100%";cvs.style.borderRadius="6px";host.appendChild(cvs);
+ const ctx=cvs.getContext("2d");
+ function draw(bits){const levels=Math.pow(2,bits);const w=cvs.width;
+  for(let x=0;x<w;x++){const t=x/(w-1);const q=Math.round(t*(levels-1))/(levels-1);const g=Math.round(q*255);
+   ctx.fillStyle="rgb("+g+","+g+","+g+")";ctx.fillRect(x,0,1,cvs.height);}}
+ const c=ctlRow(host);slider(c,"Bit depth:",1,8,1,3,v=>v+" bit",b=>{draw(b);
+   const r=host.querySelector(".readout")||readout(host);
+   r.innerHTML="bits = <span class='hi'>"+b+"</span>   →   levels = 2^"+b+" = <span class='ok'>"+Math.pow(2,b)+"</span> shades"
+     +(b<=3?"   <span class='hi'>(banding visible)</span>":"   <span class='ok'>(looks smooth)</span>");});
+})();
+
+/* 5 — RGB pixel mixer + grid */
+(function(){const host=document.getElementById("w5");
+ const top=document.createElement("div");top.style.display="flex";top.style.gap="18px";top.style.alignItems="center";top.style.flexWrap="wrap";host.appendChild(top);
+ const swatch=document.createElement("div");swatch.style.width="90px";swatch.style.height="90px";swatch.style.borderRadius="10px";swatch.style.border="1px solid #ccc";top.appendChild(swatch);
+ const ctls=document.createElement("div");top.appendChild(ctls);
+ let r=128,g=240,b=192,cur="#80f0c0";
+ function up(){cur="rgb("+r+","+g+","+b+")";swatch.style.background=cur;
+   const ro=host.querySelector(".readout")||readout(host);
+   ro.innerHTML="current = <span class='hi'>rgb("+r+", "+g+", "+b+")</span>   ·   click a grid cell to paint it";}
+ const c1=ctlRow(ctls);slider(c1,"R:",0,255,1,r,v=>v,v=>{r=v;up();});
+ const c2=ctlRow(ctls);slider(c2,"G:",0,255,1,g,v=>v,v=>{g=v;up();});
+ const c3=ctlRow(ctls);slider(c3,"B:",0,255,1,b,v=>v,v=>{b=v;up();});
+ const W=300,s=svg(host,W,W);const n=4,cell=W/n;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+   const rect=el("rect",{x:j*cell,y:i*cell,width:cell-2,height:cell-2,fill:"#e5e7eb",rx:6,style:"cursor:pointer"},s);
+   rect.addEventListener("click",()=>rect.setAttribute("fill",cur));}
+ const cap=document.createElement("div");cap.className="cap";cap.textContent="4×4 grid = 16 pixels. Each painted cell stores three numbers (R,G,B).";host.appendChild(cap);
+ up();
+})();
+
+/* 6 — Signal operations */
+(function(){const host=document.getElementById("w6");const W=560,H=230;const s=svg(host,W,H);
+ const base={"-1":1,"0":3,"1":4,"2":4,"3":3,"4":1}; // f[n]
+ const nMin=-5,nMax=8,mL=46,mR=20,baseY=176,unit=22;
+ const step=(W-mL-mR)/(nMax-nMin);
+ const X=n=>mL+(n-nMin)*step;
+ function val(f,n){return f[n]||0;}
+ function transform(op){const out={};
+   for(let n=nMin;n<=nMax;n++){let v=0;
+     if(op==="orig")v=val(base,n);
+     else if(op==="r2")v=val(base,n-2);
+     else if(op==="l2")v=val(base,n+2);
+     else if(op==="comp")v=val(base,2*n);
+     else if(op==="stretch")v=(n%2===0)?val(base,n/2):0;
+     else if(op==="flip")v=val(base,-n);
+     else if(op==="amp")v=2*val(base,n);
+     out[n]=v;}return out;}
+ function plot(op){s.innerHTML="";
+  line(s,mL-step/2,baseY,W-6,baseY,"#9ca3af",1.5);
+  line(s,X(0),34,X(0),baseY+8,"#cbd5e1",1);
+  txt(s,X(0)+4,46,"n=0",{fill:"#9ca3af","font-size":10});
+  txt(s,W-44,baseY+22,"n →",{fill:"#6b7280"});
+  for(let n=nMin;n<=nMax;n++){txt(s,X(n)-3,baseY+16,String(n),{fill:"#9ca3af","font-size":9.5});}
+  for(let n=nMin;n<=nMax;n++){const v=val(base,n);if(v){stem(s,X(n),baseY-v*unit,baseY,3,"#cbd5e1");}}
+  const o=transform(op);
+  for(let n=nMin;n<=nMax;n++){const v=o[n];if(v){stem(s,X(n),baseY-v*unit,baseY,4,"#2563eb");}}
+  txt(s,mL,26,"grey = original   blue = result",{fill:"#6b7280"});}
+ const br=btnrow(host);
+ const ops=[["orig","f[n]"],["r2","f[n−2]"],["l2","f[n+2]"],["comp","f[2n]"],["stretch","f[n/2]"],["flip","f[−n]"],["amp","2·f[n]"]];
+ let active;
+ ops.forEach(([k,lab])=>{const b=btn(br,lab,bb=>{plot(k);[...br.children].forEach(c=>c.classList.remove("active"));bb.classList.add("active");});if(k==="orig")active=b;});
+ plot("orig");active.classList.add("active");
+})();
+
+/* 7 — Delta build-a-signal */
+(function(){const host=document.getElementById("w7");const W=560,H=210;const s=svg(host,W,H);
+ const x0=60,baseY=150,step=44,unit=22;
+ let comps={}; // n -> scale
+ function redraw(){s.innerHTML="";line(s,20,baseY,W-10,baseY,"#9ca3af",1.5);txt(s,W-50,baseY+20,"n →");
+  for(let n=-3;n<=5;n++){const X=x0+n*step;txt(s,X-4,baseY+18,String(n),{fill:"#9ca3af","font-size":10});}
+  for(const n in comps){const v=comps[n];if(!v)continue;const X=x0+(+n)*step,Y=baseY-v*unit;
+    stem(s,X,Y,baseY,5,v>0?"#2563eb":"#dc2626");txt(s,X+6,Y+(v>0?-6:14),(v>0?"+":"")+v+"δ[n"+(+n>0?"−"+n:(+n<0?"+"+(-n):""))+"]",{"font-size":10,fill:"#374151"});}
+  const eqparts=Object.keys(comps).filter(n=>comps[n]).sort((a,b)=>a-b).map(n=>{const v=comps[n];const t="δ[n"+(+n>0?"−"+n:(+n<0?"+"+(-n):""))+"]";return (v===1?"":v+"·")+t;});
+  const ro=host.querySelector(".readout")||readout(host);
+  ro.textContent=eqparts.length?("signal = "+eqparts.join(" + ").replace(/\+ -/g,"− ")):"signal = 0  (add some spikes)";}
+ const c=ctlRow(host);
+ let pos=0,sc=1;
+ slider(c,"position n:",-3,5,1,0,v=>v,v=>pos=v);
+ slider(c,"scale:",-3,4,1,1,v=>v,v=>sc=v);
+ const br=btnrow(host);
+ btn(br,"Add / set spike",()=>{comps[pos]=sc;redraw();});
+ btn(br,"Notes preset",()=>{comps={"-1":1,"0":3,"1":1,"2":-2};redraw();},"ghost");
+ btn(br,"Clear",()=>{comps={};redraw();},"ghost");
+ redraw();
+})();
+
+/* 8 — Step U[n] and difference */
+(function(){const host=document.getElementById("w8");const W=560,H=200;const s=svg(host,W,H);
+ const x0=60,baseY=150,step=40,unit=70;
+ function draw(mode){s.innerHTML="";line(s,20,baseY,W-10,baseY,"#9ca3af",1.5);txt(s,W-50,baseY+20,"n →");
+  for(let n=-5;n<=8;n++){const X=x0+n*step;txt(s,X-4,baseY+18,String(n),{fill:"#9ca3af","font-size":10});
+   let v;if(mode==="step")v=(n>=0)?1:0;else v=(n===0)?1:0; // difference = delta
+   if(v){stem(s,X,baseY-v*unit,baseY,4,mode==="step"?"#2563eb":"#16a34a");}}
+  txt(s,40,26,mode==="step"?"U[n] — turns on at n=0 and stays on":"U[n] − U[n−1] = δ[n] — a single spike",{fill:"#374151"});}
+ const br=btnrow(host);
+ const b1=btn(br,"Show U[n]",bb=>{draw("step");sel(bb);});
+ const b2=btn(br,"Show U[n] − U[n−1]",bb=>{draw("diff");sel(bb);});
+ function sel(bb){[b1,b2].forEach(x=>x.classList.remove("active"));bb.classList.add("active");}
+ draw("step");b1.classList.add("active");
+})();
+
+/* 9 — Feedback / geometric series */
+(function(){const host=document.getElementById("w9");const W=560,H=210;const s=svg(host,W,H);
+ const x0=40,baseY=170,bw=22,gap=10;const x=1;
+ function draw(R){s.innerHTML="";line(s,x0-6,baseY,W-10,baseY,"#9ca3af",1.5);
+  const limit=x/(1-R);const Yfull=150;
+  // target line
+  const yTarget=baseY-(limit/(limit*1.05))*Yfull;
+  line(s,x0-6,yTarget,W-10,yTarget,"#16a34a",1.5);txt(s,W-180,yTarget-6,"total → x/(1−R) = "+(Math.round(limit*100)/100),{fill:"#16a34a","font-size":12});
+  let sum=0;for(let k=0;k<14;k++){const term=x*Math.pow(R,k);sum+=term;
+    const X=x0+k*(bw+gap);const hTerm=(term/(limit*1.05))*Yfull;
+    el("rect",{x:X,y:baseY-hTerm,width:bw,height:hTerm,fill:"#93c5fd",rx:2},s);
+    const hSum=(sum/(limit*1.05))*Yfull;line(s,X,baseY-hSum,X+bw,baseY-hSum,"#2563eb",2);}
+  txt(s,x0,26,"blue bars = each echo xR^k   ·   blue caps = running total   ·   green = limit",{fill:"#6b7280","font-size":11.5});}
+ const c=ctlRow(host);slider(c,"R (relay):",0,0.92,0.02,0.5,v=>Math.round(v*100)/100,R=>{draw(R);
+   const ro=host.querySelector(".readout")||readout(host);
+   ro.innerHTML="x=1   ·   1/(1−R) = <span class='hi'>"+(Math.round(100/(1-R))/100)+"</span>   ·   echoes "+(R<1?"<span class='ok'>fade out ✓</span>":"grow ✗");});
+})();
+
+/* 10 — 1D convolution slide */
+(function(){const host=document.getElementById("w10");
+ const x=[1,2,3,2,1],h=[1,0,-1]; // input, kernel
+ const hf=[...h].reverse();
+ const W=560,H=230;const s=svg(host,W,H);
+ const cell=42,x0=60,rowY={input:60,kernel:120,out:185};
+ let pos=0;const outLen=x.length+h.length-1;
+ function compute(p){let sum=0,terms=[];
+  for(let k=0;k<h.length;k++){const xi=p-k;if(xi>=0&&xi<x.length){const prod=x[xi]*h[k];sum+=prod;terms.push(x[xi]+"×"+h[k]);}}
+  return{sum,terms};}
+ function draw(){s.innerHTML="";
+  txt(s,10,rowY.input-26,"input x[n]",{fill:"#374151","font-weight":"bold"});
+  txt(s,10,rowY.kernel-26,"kernel (flipped) h[n−k]",{fill:"#374151","font-weight":"bold"});
+  txt(s,10,rowY.out-26,"output y[n]",{fill:"#374151","font-weight":"bold"});
+  for(let i=0;i<x.length;i++)box(x0+i*cell,rowY.input,x[i],"#dbeafe","#1e3a8a");
+  // flipped kernel slid to pos
+  for(let k=0;k<h.length;k++){const X=x0+(pos-(h.length-1)+k)*cell;box(X,rowY.kernel,hf[k],"#fde68a","#92400e");}
+  // outputs computed so far
+  for(let p=0;p<outLen;p++){const r=compute(p);const X=x0+(p- (h.length-1) +0)*cell;
+    if(p<=pos){box(x0+(p-(h.length-1))*cell+0,rowY.out,(p<=pos)?r.sum:"",p===pos?"#bbf7d0":"#ecfdf5","#065f46");}}
+  const r=compute(pos);
+  const ro=host.querySelector(".readout")||readout(host);
+  ro.innerHTML="position "+pos+":  y = "+(r.terms.length?r.terms.join(" + "):"0")+" = <span class='hi'>"+r.sum+"</span>\n"
+    +"<span class='dim'>output so far: ["+Array.from({length:Math.min(pos+1,outLen)},(_,p)=>compute(p).sum).join(", ")+"]</span>";}
+ function box(X,Y,v,fill,stroke){el("rect",{x:X,y:Y-cell/2,width:cell-4,height:cell-4,rx:6,fill:fill,stroke:stroke,"stroke-width":1.2},s);
+   if(v!==""&&v!==undefined){const t=txt(s,X+(cell-4)/2,Y+2,String(v),{"text-anchor":"middle",fill:stroke,"font-weight":"bold","font-size":14});}}
+ const br=btnrow(host);
+ const CHL='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>';
+ const CHR='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="margin:0 0 0 .25em"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+ btn(br,"Step",()=>{pos=clamp(pos-1,0,outLen-1);draw();},"ghost").innerHTML=CHL+"Step";
+ btn(br,"Step",()=>{pos=clamp(pos+1,0,outLen-1);draw();}).innerHTML="Step"+CHR;
+ btn(br,"Reset",()=>{pos=0;draw();},"ghost");
+ const cap=document.createElement("div");cap.className="cap";cap.textContent="x = [1,2,3,2,1], kernel h = [1,0,−1] (an edge detector). The kernel is shown already flipped.";host.appendChild(cap);
+ draw();
+})();
+
+/* 10b — diagonal table */
+(function(){const host=document.getElementById("w10b");
+ const a=[1,2,3],b=[4,5,6];
+ const tbl=document.createElement("table");
+ let html="<tr><th></th>"+b.map(x=>"<th>"+x+"</th>").join("")+"</tr>";
+ for(let i=0;i<a.length;i++){html+="<tr><th>"+a[i]+"</th>";for(let j=0;j<b.length;j++){html+="<td>"+(a[i]*b[j])+"</td>";}html+="</tr>";}
+ tbl.innerHTML=html;host.appendChild(tbl);
+ const res=new Array(a.length+b.length-1).fill(0);
+ for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)res[i+j]+=a[i]*b[j];
+ const ro=readout(host);ro.innerHTML="diagonal sums → result = <span class='ok'>["+res.join(", ")+"]</span>";
+})();
+
+/* 11 — Image kernel */
+(function(){const host=document.getElementById("w11");
+ const kernels={
+   blur:{m:[[1,2,1],[2,4,2],[1,2,1]],div:16,label:"Blur ×1/16"},
+   sharpen:{m:[[0,-1,0],[-1,5,-1],[0,-1,0]],div:1,label:"Sharpen"},
+   edge:{m:[[0,-1,0],[-1,4,-1],[0,-1,0]],div:1,label:"Edge detect"}
+ };
+ // 6x6 image with a vertical edge: left=100, right=200
+ const N=6;const img=[];for(let i=0;i<N;i++){img.push([]);for(let j=0;j<N;j++)img[i].push(j<3?100:200);}
+ let curK="edge";
+ const br=btnrow(host);
+ const kb={};
+ Object.keys(kernels).forEach(k=>{kb[k]=btn(br,kernels[k].label,bb=>{curK=k;[...br.children].forEach(c=>c.classList.remove("active"));bb.classList.add("active");draw();});});
+ const W=560,H=300;const s=svg(host,W,H);const cell=40,gx=20,gy=20,ox=320;
+ const ro=readout(host);
+ function conv(i,j){const K=kernels[curK];let sum=0;
+  for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){const ii=clamp(i+di,0,N-1),jj=clamp(j+dj,0,N-1);sum+=img[ii][jj]*K.m[di+1][dj+1];}
+  return Math.round(sum/K.div);}
+ function shade(v){const g=clamp(Math.round(v),0,255);return "rgb("+g+","+g+","+g+")";}
+ function draw(hi){s.innerHTML="";
+  txt(s,gx,12,"input",{fill:"#374151","font-weight":"bold"});txt(s,ox,12,"output",{fill:"#374151","font-weight":"bold"});
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+    el("rect",{x:gx+j*cell,y:gy+i*cell,width:cell-2,height:cell-2,fill:shade(img[i][j]),stroke:"#cbd5e1"},s);
+    const ov=conv(i,j);
+    const hov=(hi&&hi[0]===i&&hi[1]===j);
+    const r=el("rect",{x:ox+j*cell,y:gy+i*cell,width:cell-2,height:cell-2,fill:shade(ov),stroke:hov?"#dc2626":"#cbd5e1","stroke-width":hov?2.5:1,style:"cursor:pointer"},s);
+    r.addEventListener("mouseenter",()=>{draw([i,j]);});
+  }
+  if(hi){const K=kernels[curK];let parts=[],sum=0;
+   for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){const ii=clamp(hi[0]+di,0,N-1),jj=clamp(hi[1]+dj,0,N-1);const w=K.m[di+1][dj+1];if(w){parts.push(img[ii][jj]+"×"+w);sum+=img[ii][jj]*w;}}
+   ro.innerHTML="cell ["+hi[0]+","+hi[1]+"]:  ("+parts.join(" + ")+")"+(K.div>1?" ÷"+K.div:"")+" = <span class='hi'>"+Math.round(sum/K.div)+"</span>";
+  } else ro.innerHTML="<span class='dim'>hover an output cell to see its 3×3 weighted sum</span>";
+ }
+ kb[curK].classList.add("active");draw();
+})();
+
+/* 12 — neuron weighted sum */
+(function(){const host=document.getElementById("w12");
+ let X=[1,0,1],Wt=[2,-1,3],b=1;
+ const W=520,H=200;const s=svg(host,W,H);
+ function draw(){s.innerHTML="";const cy=[50,100,150];const nx=120,sx=380,sy=100;
+  let sum=b;
+  X.forEach((xi,i)=>{el("circle",{cx:nx,cy:cy[i],r:18,fill:"#dbeafe",stroke:"#1e3a8a"},s);
+    txt(s,nx,cy[i]+5,xi,{"text-anchor":"middle","font-weight":"bold",fill:"#1e3a8a"});
+    line(s,nx+18,cy[i],sx-22,sy,"#9ca3af",1.5);
+    txt(s,(nx+sx)/2-10,(cy[i]+sy)/2-4+(i-1)*4,"w="+Wt[i],{fill:"#6b7280","font-size":11});
+    sum+=xi*Wt[i];});
+  el("circle",{cx:sx,cy:sy,r:24,fill:"#bbf7d0",stroke:"#065f46"},s);txt(s,sx,sy+5,"Σ",{"text-anchor":"middle","font-weight":"bold","font-size":18,fill:"#065f46"});
+  line(s,sx+24,sy,sx+70,sy,"#9ca3af",1.5);txt(s,sx+78,sy+5,String(sum),{"font-weight":"bold",fill:"#065f46","font-size":16});
+  txt(s,sx-30,sy+44,"bias b="+b,{fill:"#6b7280","font-size":11});
+  const ro=host.querySelector(".readout")||readout(host);
+  ro.innerHTML="output = ("+X.map((xi,i)=>xi+"×"+Wt[i]).join(" + ")+") + "+b+" = <span class='hi'>"+sum+"</span>";}
+ const c=ctlRow(host);
+ slider(c,"x₁:",0,3,1,X[0],v=>v,v=>{X[0]=v;draw();});
+ slider(c,"w₁:",-3,3,1,Wt[0],v=>v,v=>{Wt[0]=v;draw();});
+ slider(c,"bias b:",-3,3,1,b,v=>v,v=>{b=v;draw();});
+ draw();
+})();
+
+/* 13 — audio data rate */
+(function(){const host=document.getElementById("w13");let rate=8000,bits=16;
+ function up(){const bytesPerSec=rate*(bits/8);const kb=bytesPerSec/1000;
+  const ro=host.querySelector(".readout")||readout(host);
+  ro.innerHTML=rate+" samples × "+bits+" bit = "+rate+" × "+(bits/8)+" byte = <span class='hi'>"+(Math.round(kb*100)/100)+" KB/s</span>\n<span class='dim'>= "+(Math.round(kb*60*100)/100)+" KB per minute</span>";}
+ const c=ctlRow(host);
+ slider(c,"Sample rate:",4000,48000,1000,rate,v=>v+" Hz",v=>{rate=v;up();});
+ slider(c,"Bit depth:",8,24,8,bits,v=>v+" bit",v=>{bits=v;up();});
+ up();
+})();
+
+/* 14 — image size budget */
+(function(){const host=document.getElementById("w14");let Wd=640,Ht=480,budgetKB=256;
+ function up(){const values=Wd*Ht*3;const bits=budgetKB*1000*8;const perVal=bits/values;
+  const ro=host.querySelector(".readout")||readout(host);
+  ro.innerHTML=Wd+" × "+Ht+" × 3 = <span class='hi'>"+values.toLocaleString()+"</span> values\nbudget "+budgetKB+" KB ×8 = "+bits.toLocaleString()+" bits\n"+bits.toLocaleString()+" ÷ "+values.toLocaleString()+" ≈ <span class='hi'>"+(Math.round(perVal*100)/100)+"</span> → <span class='ok'>"+Math.floor(perVal)+" bits/value</span>";}
+ const c=ctlRow(host);
+ slider(c,"Width:",160,1920,160,Wd,v=>v,v=>{Wd=v;up();});
+ slider(c,"Height:",120,1080,120,Ht,v=>v,v=>{Ht=v;up();});
+ slider(c,"Budget:",64,1024,64,budgetKB,v=>v+" KB",v=>{budgetKB=v;up();});
+ up();
+})();
+
+/* 15 — intensity transform */
+(function(){const host=document.getElementById("w15");const W=320,H=320;const s=svg(host,W,H);
+ const pad=40,sz=W-2*pad;
+ function T(r,mode,k){if(mode==="bright")return clamp(r+k,0,255);
+   if(mode==="contrast")return clamp((r-128)*(k/20)+128,0,255);
+   return 255-r;}
+ function draw(mode,k){s.innerHTML="";
+  el("rect",{x:pad,y:pad,width:sz,height:sz,fill:"#fff",stroke:"#d1d5db"},s);
+  line(s,pad,pad+sz,pad+sz,pad+sz,"#9ca3af",1);line(s,pad,pad,pad,pad+sz,"#9ca3af",1);
+  txt(s,pad+sz/2-20,pad+sz+24,"input r →");txt(s,8,pad+sz/2,"S",{});
+  line(s,pad,pad+sz,pad+sz,pad,"#e5e7eb",1); // identity reference
+  let d="";for(let i=0;i<=255;i++){const S=T(i,mode,k);const X=pad+(i/255)*sz,Y=pad+sz-(S/255)*sz;d+=(i===0?"M":"L")+X+" "+Y+" ";}
+  el("path",{d,fill:"none",stroke:"#2563eb","stroke-width":2.5},s);}
+ const br=btnrow(host);let mode="bright",k=50;
+ const c=ctlRow(host);const ks=slider(c,"amount:",0,100,1,k,v=>v,v=>{k=v;draw(mode,k);});
+ function setMode(m,bb){mode=m;[...br.children].forEach(x=>x.classList.remove("active"));bb.classList.add("active");draw(mode,k);}
+ const b1=btn(br,"Brighten",bb=>setMode("bright",bb));
+ btn(br,"Contrast",bb=>setMode("contrast",bb));
+ btn(br,"Negative",bb=>setMode("neg",bb));
+ b1.classList.add("active");draw("bright",k);
+ const cap=document.createElement("div");cap.className="cap";cap.textContent="Faint diagonal = identity (no change). Blue curve = the transform T.";host.appendChild(cap);
+})();
+
+/* 16 — normalization */
+(function(){const host=document.getElementById("w16");let f=60,fmin=20,fmax=120,bit=8;
+ function up(){const span=(fmax-fmin)||1;const norm=(f-fmin)/span;const S=Math.round(clamp(norm,0,1)*(Math.pow(2,bit)-1));
+  const ro=host.querySelector(".readout")||readout(host);
+  ro.innerHTML="S = ((<span class='hi'>"+f+"</span> − "+fmin+") / ("+fmax+" − "+fmin+")) × (2^"+bit+"−1)\n  = ("+(f-fmin)+" / "+span+") × "+(Math.pow(2,bit)-1)+" = <span class='ok'>"+S+"</span>";}
+ const c=ctlRow(host);
+ slider(c,"raw f:",0,140,1,f,v=>v,v=>{f=v;up();});
+ slider(c,"f_min:",0,60,1,fmin,v=>v,v=>{fmin=v;up();});
+ slider(c,"f_max:",80,200,1,fmax,v=>v,v=>{fmax=v;up();});
+ slider(c,"out bits:",1,8,1,bit,v=>v,v=>{bit=v;up();});
+ up();
+})();
+
+/* 17 — gamma */
+(function(){const host=document.getElementById("w17");
+ const wrap=document.createElement("div");wrap.style.display="flex";wrap.style.gap="18px";wrap.style.flexWrap="wrap";wrap.style.alignItems="center";host.appendChild(wrap);
+ const W=260,H=260;const s=svg(wrap,W,H);const pad=34,sz=W-2*pad;
+ const cvs=document.createElement("canvas");cvs.width=240;cvs.height=60;cvs.style.borderRadius="6px";wrap.appendChild(cvs);const ctx=cvs.getContext("2d");
+ function draw(g){s.innerHTML="";el("rect",{x:pad,y:pad,width:sz,height:sz,fill:"#fff",stroke:"#d1d5db"},s);
+  line(s,pad,pad+sz,pad+sz,pad+sz,"#9ca3af",1);line(s,pad,pad,pad,pad+sz,"#9ca3af",1);
+  line(s,pad,pad+sz,pad+sz,pad,"#e5e7eb",1);
+  txt(s,pad+sz/2-22,pad+sz+22,"input r");
+  let d="";for(let i=0;i<=100;i++){const r=i/100;const S=Math.pow(r,1/g);const X=pad+r*sz,Y=pad+sz-S*sz;d+=(i===0?"M":"L")+X+" "+Y+" ";}
+  el("path",{d,fill:"none",stroke:"#2563eb","stroke-width":2.5},s);
+  for(let x=0;x<cvs.width;x++){const r=x/(cvs.width-1);const S=Math.pow(r,1/g);const v=Math.round(S*255);ctx.fillStyle="rgb("+v+","+v+","+v+")";ctx.fillRect(x,0,1,cvs.height);}
+  const ro=host.querySelector(".readout")||readout(host);
+  ro.innerHTML="S = r^(1/γ),  γ = <span class='hi'>"+g+"</span>   "+(g>1?"<span class='ok'>brightens mid-tones</span>":g<1?"<span class='hi'>darkens mid-tones</span>":"linear (no change)");}
+ const c=ctlRow(host);slider(c,"γ (gamma):",0.3,3,0.1,2.2,v=>Math.round(v*10)/10,draw);
+})();
+
+/* 18 — pipeline */
+(function(){const host=document.getElementById("w18");const W=600,H=130;const s=svg(host,W,H);
+ const stages=[["Camera","sample + quantize"],["Store","bit-depth / compress"],["Display","gamma encode"],["Human Eyes","non-linear sensing"]];
+ const bw=120,gap=30,y=40,h=60;
+ stages.forEach((st,i)=>{const x=10+i*(bw+gap);
+  el("rect",{x,y,width:bw,height:h,rx:10,fill:"#eaf1ff",stroke:"#2563eb"},s);
+  txt(s,x+bw/2,y+26,st[0],{"text-anchor":"middle","font-weight":"bold",fill:"#1e3a8a","font-size":14});
+  txt(s,x+bw/2,y+44,st[1],{"text-anchor":"middle",fill:"#6b7280","font-size":10.5});
+  if(i<stages.length-1){const ax=x+bw,ay=y+h/2;line(s,ax,ay,ax+gap,ay,"#2563eb",2);
+    el("path",{d:"M"+(ax+gap)+" "+ay+" l-8 -5 l0 10 z",fill:"#2563eb"},s);}});
+})();
+
+/* TOC scroll-spy */
+(function(){const links=[...document.querySelectorAll("nav.toc a")];const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+ const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach(l=>l.classList.remove("active"));const a=links[i];if(a){a.classList.add("active");const d=a.closest("details");if(d)d.open=true;}}});},{rootMargin:"-20% 0px -70% 0px"});
+ secs.forEach(sec=>sec&&obs.observe(sec));
+})();
+</script>
+</body>
+</html>

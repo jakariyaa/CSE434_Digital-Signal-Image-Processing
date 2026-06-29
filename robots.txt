@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dsip-mid.jakariya.eu.org/sitemap.xml

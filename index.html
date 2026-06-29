@@ -187,48 +187,49 @@ svg{display:block; max-width:100%; height:auto;}
     <summary>A · Digital Foundations</summary>
     <div class="branch">
       <a href="#s1">1 · Digital vs Analog</a>
-      <a href="#s2">2 · Sampling &amp; Quantization</a>
-      <a href="#s3">3 · Frequency &amp; Period</a>
+      <a href="#s2">2 · Frequency &amp; Period</a>
+      <a href="#s3">3 · Sampling &amp; Quantization</a>
       <a href="#s4">4 · Bit Depth → Levels</a>
       <a href="#s5">5 · Images: Pixels &amp; RGB</a>
-      <a href="#s5b">5b · Mosaicing / Bayer</a>
+      <a href="#s6">6 · Mosaicing / Bayer</a>
+      <a href="#s7">7 · Image Downsampling</a>
     </div>
   </details>
   <details open>
-    <summary>B · Signals &amp; Systems</summary>
+    <summary>B · Storage &amp; Data Rates</summary>
     <div class="branch">
-      <a href="#s6">6 · Discrete Signals &amp; Operations</a>
-      <a href="#s7">7 · Delta δ[n]</a>
-      <a href="#s8">8 · Step U[n]</a>
-      <a href="#s9">9 · Feedback &amp; Geometric Series</a>
+      <a href="#s8">8 · Audio Data Rate</a>
+      <a href="#s9">9 · Image Size Budget</a>
     </div>
   </details>
   <details open>
-    <summary>C · Convolution &amp; Filtering</summary>
+    <summary>C · Signals &amp; Systems</summary>
     <div class="branch">
-      <a href="#s10">10 · Convolution (1-D)</a>
-      <a href="#s11">11 · Image Kernels</a>
-      <a href="#s11b">11b · 2-D Conv Walkthrough</a>
-      <a href="#s11c">11c · Spatial Filters (Median)</a>
-      <a href="#s11d">11d · Low-pass vs High-pass</a>
-      <a href="#s12">12 · Neuron Weighted Sum</a>
+      <a href="#s10">10 · Discrete Signals &amp; Operations</a>
+      <a href="#s11">11 · Delta δ[n]</a>
+      <a href="#s12">12 · Step U[n]</a>
+      <a href="#s13">13 · Feedback &amp; Geometric Series</a>
     </div>
   </details>
   <details open>
-    <summary>D · Storage &amp; Data Rates</summary>
+    <summary>D · Convolution &amp; Filtering</summary>
     <div class="branch">
-      <a href="#s13">13 · Audio Data Rate</a>
-      <a href="#s14">14 · Image Size Budget</a>
+      <a href="#s14">14 · Convolution (1-D)</a>
+      <a href="#s15">15 · Image Kernels</a>
+      <a href="#s16">16 · 2-D Conv Walkthrough</a>
+      <a href="#s17">17 · Spatial Filters (Median)</a>
+      <a href="#s18">18 · Low-pass vs High-pass</a>
+      <a href="#s19">19 · Neuron Weighted Sum</a>
     </div>
   </details>
   <details open>
     <summary>E · Image Intensity &amp; Display</summary>
     <div class="branch">
-      <a href="#s15">15 · Intensity Transform</a>
-      <a href="#s16">16 · Normalization</a>
-      <a href="#s16b">16b · Histogram Equalization</a>
-      <a href="#s17">17 · Gamma Correction</a>
-      <a href="#s18">18 · Imaging Pipeline</a>
+      <a href="#s20">20 · Intensity Transform</a>
+      <a href="#s21">21 · Normalization</a>
+      <a href="#s22">22 · Histogram Equalization</a>
+      <a href="#s23">23 · Gamma Correction</a>
+      <a href="#s24">24 · Imaging Pipeline</a>
     </div>
   </details>
   <a class="leaf" href="#resources"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Resources</a>
@@ -246,7 +247,7 @@ svg{display:block; max-width:100%; height:auto;}
 <div class="part">
   <div class="kicker">Part A</div>
   <h2>Digital Foundations</h2>
-  <p>How continuous reality becomes numbers a computer can store: analog vs digital, sampling, quantization, frequency, bit depth and pixels.</p>
+  <p>How continuous reality becomes numbers a computer can store: analog vs digital, frequency, sampling, quantization, bit depth and pixels.</p>
 </div>
 
 <!-- 1 -->
@@ -261,7 +262,29 @@ svg{display:block; max-width:100%; height:auto;}
 
 <!-- 2 -->
 <section id="s2">
-  <h2><span class="num">2.</span> Sampling &amp; Quantization <span style="font-size:14px;color:var(--muted)">— the conversion pair</span></h2>
+  <h2><span class="num">2.</span> Frequency &amp; Period</h2>
+  <ul>
+    <li><strong>Frequency</strong> = how many full cycles per second, in Hertz (Hz).</li>
+    <li><strong>Period</strong> = time for one cycle = <code>1 / frequency</code>.</li>
+  </ul>
+  <p>Why this matters in DSIP: frequency is what <strong>Nyquist (<a class="xref" href="#s3">Section 3</a>) is measured against</strong> — you must sample at least twice the <em>highest</em> frequency present. A faster wave is harder to capture, which is exactly why high-pitched sound and fine image detail need higher sample rates.</p>
+  <p>Drag the frequency. Notice period is just its reciprocal — they move opposite ways.</p>
+  <div class="widget" id="w3"></div>
+  <div class="formula">period = 1 / frequency      e.g. 10 Hz → period = 1/10 = 0.1 s</div>
+  <div class="hook"><b>Memory hook:</b> Faster wave → higher frequency → <b>shorter</b> period. They are reciprocals.</div>
+  <div class="example"><b>Quick exam Q — audio played 2× faster.</b> Speed a recording up to double speed and every wave arrives twice as soon:
+    <table>
+      <tr><th>Quantity</th><th>Result</th><th>Why</th></tr>
+      <tr><td>Frequency</td><td><b>2×</b></td><td>waves come twice as fast</td></tr>
+      <tr><td>Period</td><td><b>½×</b></td><td>each cycle takes half the time</td></tr>
+      <tr><td>Sampling rate needed</td><td><b>2×</b></td><td>Nyquist — must sample twice as fast to still capture it</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2><span class="num">3.</span> Sampling &amp; Quantization <span style="font-size:14px;color:var(--muted)">— the conversion pair</span></h2>
   <p>These are the <strong>two steps</strong> that turn analog into digital. They are different and act on different axes:</p>
   <ul>
     <li><strong>Sampling</strong> = how <strong>often</strong> you measure → acts on the <strong>time</strong> (x) axis. "10 samples per second" = read the value 10 times each second.</li>
@@ -277,32 +300,10 @@ svg{display:block; max-width:100%; height:auto;}
   <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem" target="_blank" rel="noopener">Nyquist–Shannon theorem (Wikipedia)</a> · <a href="https://www.dspguide.com/ch3.htm" target="_blank" rel="noopener">The Scientist &amp; Engineer's Guide to DSP, ch.3</a></p>
 </section>
 
-<!-- 3 -->
-<section id="s3">
-  <h2><span class="num">3.</span> Frequency &amp; Period</h2>
-  <ul>
-    <li><strong>Frequency</strong> = how many full cycles per second, in Hertz (Hz).</li>
-    <li><strong>Period</strong> = time for one cycle = <code>1 / frequency</code>.</li>
-  </ul>
-  <p>Why this matters in DSIP: frequency is what <strong>Nyquist (<a class="xref" href="#s2">Section 2</a>) is measured against</strong> — you must sample at least twice the <em>highest</em> frequency present. A faster wave is harder to capture, which is exactly why high-pitched sound and fine image detail need higher sample rates.</p>
-  <p>Drag the frequency. Notice period is just its reciprocal — they move opposite ways.</p>
-  <div class="widget" id="w3"></div>
-  <div class="formula">period = 1 / frequency      e.g. 10 Hz → period = 1/10 = 0.1 s</div>
-  <div class="hook"><b>Memory hook:</b> Faster wave → higher frequency → <b>shorter</b> period. They are reciprocals.</div>
-  <div class="example"><b>Quick exam Q — audio played 2× faster.</b> Speed a recording up to double speed and every wave arrives twice as soon:
-    <table>
-      <tr><th>Quantity</th><th>Result</th><th>Why</th></tr>
-      <tr><td>Frequency</td><td><b>2×</b></td><td>waves come twice as fast</td></tr>
-      <tr><td>Period</td><td><b>½×</b></td><td>each cycle takes half the time</td></tr>
-      <tr><td>Sampling rate needed</td><td><b>2×</b></td><td>Nyquist — must sample twice as fast to still capture it</td></tr>
-    </table>
-  </div>
-</section>
-
 <!-- 4 -->
 <section id="s4">
   <h2><span class="num">4.</span> Bit Depth → Levels (Accuracy vs Memory)</h2>
-  <p>This is the second half of quantization (<a class="xref" href="#s2">Section 2</a>): the <em>number of levels</em> you snap each sample to is set by the bit depth. Each extra bit <strong>doubles</strong> the number of shades you can store. More levels = smoother, more accurate — but more storage. This is the core trade-off: <strong>Accuracy ↔ Memory</strong>. Too few bits and smooth gradients break into visible stripes (<em>banding</em>) — drag the slider down to 1–2 bits to see it.</p>
+  <p>This is the second half of quantization (<a class="xref" href="#s3">Section 3</a>): the <em>number of levels</em> you snap each sample to is set by the bit depth. Each extra bit <strong>doubles</strong> the number of shades you can store. More levels = smoother, more accurate — but more storage. This is the core trade-off: <strong>Accuracy ↔ Memory</strong>. Too few bits and smooth gradients break into visible stripes (<em>banding</em>) — drag the slider down to 1–2 bits to see it.</p>
   <div class="widget" id="w4"></div>
   <table>
     <tr><th>Bits</th><th>Levels (2^bits)</th><th>Look</th></tr>
@@ -321,15 +322,15 @@ svg{display:block; max-width:100%; height:auto;}
     <li><strong>Grayscale:</strong> each pixel = one value. 3-bit → 2³ = 8 shades, values 0 (black) … 7 (white).</li>
     <li><strong>Color (RGB):</strong> each pixel = <strong>three</strong> values (Red, Green, Blue), each 0–255. e.g. <code>rgb(128,240,192)</code> = medium red, high green, light blue.</li>
   </ul>
-  <p>Storage cost follows directly: colour needs <strong>3× the memory</strong> of grayscale because every pixel stores three numbers instead of one. That single fact drives the size calculations in <a class="xref" href="#s14">Section 14</a>.</p>
+  <p>Storage cost follows directly: colour needs <strong>3× the memory</strong> of grayscale because every pixel stores three numbers instead of one. That single fact drives the size calculations in <a class="xref" href="#s9">Section 9</a>.</p>
   <p>Drag the three sliders to mix a color. Click any cell in the grid to paint it.</p>
   <div class="widget" id="w5"></div>
   <div class="hook"><b>Memory hook:</b> Grayscale = 1 number per pixel. RGB = 3 numbers per pixel (0–255 each).</div>
 </section>
 
-<!-- 5b -->
-<section id="s5b">
-  <h2><span class="num">5b.</span> How Cameras Capture Color (Mosaicing)</h2>
+<!-- 6 -->
+<section id="s6">
+  <h2><span class="num">6.</span> How Cameras Capture Color (Mosaicing)</h2>
   <p>A pixel "needs" three numbers (R, G, B), but a camera sensor cell can only measure <strong>one</strong> colour of light. So each cell gets a tiny coloured filter and records just <em>one</em> of the three values; the missing two are <strong>guessed from the neighbours</strong> by an algorithm. That guessing step is called <strong>demosaicing</strong>.</p>
   <p>The most common layout is the <strong>Bayer filter</strong>: a repeating 2×2 tile of <b>R&nbsp;G&nbsp;/&nbsp;G&nbsp;B</b>. Notice there are <em>two</em> greens for every red and blue — because the human eye is <strong>most sensitive to green</strong> (then red, then blue), so the sensor spends its extra detail where your eye cares most.</p>
   <div class="widget" id="w5b"></div>
@@ -337,15 +338,63 @@ svg{display:block; max-width:100%; height:auto;}
   <div class="hook"><b>Memory hook:</b> Sensor measures <b>1 of 3</b> colours per cell → the other two are interpolated (<b>demosaicing</b>). Bayer = <b>RGGB</b>, double green because the eye loves green.</div>
 </section>
 
+<!-- 7 -->
+<section id="s7">
+  <h2><span class="num">7.</span> Image Downsampling (Resizing Down)</h2>
+  <p><strong>Downsampling</strong> shrinks an image by keeping fewer pixels — exactly the 2-D version of lowering the <em>sample rate</em> from <a class="xref" href="#s3">Section 3</a>. A downsample factor of <strong>2</strong> turns every <strong>2×2 block</strong> of pixels into a <em>single</em> pixel, so a 512×512 image becomes 256×256 and stores only a quarter of the pixels.</p>
+  <p>There are two ways to choose that one output pixel, and the difference is the whole point:</p>
+  <ul>
+    <li><strong>Subsampling (decimation)</strong> — just <em>keep one pixel</em> from each block and throw the rest away. Fast, but it ignores the pixels it drops, so fine detail can fold into fake patterns.</li>
+    <li><strong>Averaging (area / box filter)</strong> — <em>average</em> each block into its output pixel. This is a <strong>low-pass pre-filter</strong> (<a class="xref" href="#s18">Section 18</a>) that removes detail too fine to survive <em>before</em> dropping it.</li>
+  </ul>
+  <p>Drag <b>factor</b> up and toggle the method. Watch how plain subsampling makes the fine stripes break into shimmering <strong>moiré / aliasing</strong>, while averaging keeps them smooth — the same Nyquist lesson as audio, now in 2-D.</p>
+  <div class="widget" id="w5c"></div>
+  <div class="formula">new width  = ⌈ width  / factor ⌉
+new height = ⌈ height / factor ⌉
+pixels kept = 1 / factor²        (factor 2 → ¼ the pixels)</div>
+  <div class="trap"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Exam trap — aliasing again:</b> Downsampling without a <b>low-pass pre-filter</b> aliases just like under-sampling audio (<a class="xref" href="#s3">Section 3</a>). Detail finer than the new grid folds back as <b>moiré</b>. Always <b>blur, then drop</b> — average each block instead of plain subsampling.</div>
+  <div class="hook"><b>Memory hook:</b> Downsample = lower the spatial sample rate. Factor <b>f</b> → <b>1/f²</b> the pixels. <b>Average before you drop</b> to avoid aliasing.</div>
+  <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://en.wikipedia.org/wiki/Downsampling_(signal_processing)" target="_blank" rel="noopener">Downsampling (Wikipedia)</a> · <a href="https://en.wikipedia.org/wiki/Moir%C3%A9_pattern" target="_blank" rel="noopener">Moiré pattern (Wikipedia)</a></p>
+</section>
+
 <div class="part">
   <div class="kicker">Part B</div>
+  <h2>Storage &amp; Data Rates</h2>
+  <p>Putting sampling and bit depth together to answer the practical exam question: how many bytes does this audio or image actually cost?</p>
+</div>
+
+<!-- 8 -->
+<section id="s8">
+  <h2><span class="num">8.</span> Audio Data-Rate Calculator</h2>
+  <p>Storage per second = samples/sec × bytes/sample. Slide the controls to see the cost.</p>
+  <div class="widget" id="w13"></div>
+  <div class="formula">bytes/sec = sample_rate × (bits ÷ 8)
+8000 samples × 16 bit = 8000 × 2 bytes = 16 KB/s
+8000 samples × 8 bit  = 8000 × 1 byte  = 8 KB/s</div>
+  <div class="hook"><b>Memory hook:</b> Halve the bit depth → halve the file. Same for the sample rate.</div>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2><span class="num">9.</span> Image Size / Bit-Budget Calculator</h2>
+  <p>An RGB image needs width × height × 3 values. Given a fixed byte budget, how many bits per value can you afford?</p>
+  <div class="widget" id="w14"></div>
+  <div class="formula">values = W × H × channels
+640 × 480 × 3 = 921,600 values
+budget 256,000 bytes × 8 = 2,048,000 bits
+2,048,000 ÷ 921,600 ≈ 2.22 → 2 bits per value</div>
+  <div class="hook"><b>Memory hook:</b> Always convert <b>bytes → bits</b> (×8) before dividing by the number of values.</div>
+</section>
+
+<div class="part">
+  <div class="kicker">Part C</div>
   <h2>Signals &amp; Systems</h2>
   <p>The language of discrete signals and the two building blocks — the impulse δ[n] and the step U[n] — plus feedback, the idea behind every echo and filter.</p>
 </div>
 
-<!-- 6 -->
-<section id="s6">
-  <h2><span class="num">6.</span> Discrete Signals &amp; Operations</h2>
+<!-- 10 -->
+<section id="s10">
+  <h2><span class="num">10.</span> Discrete Signals &amp; Operations</h2>
   <p>Continuous uses round brackets <code>x → f(x) = y</code>. Discrete uses square brackets <code>n → f[n]</code>, where <strong>n</strong> = the sample index (often time) and <strong>f[n]</strong> = the amplitude at that sample. No values exist between whole <code>n</code>.</p>
   <div class="hook"><b>Golden rule:</b> <b>Inside</b> the bracket changes the <b>X-axis</b> (time/position). <b>Outside</b> the bracket changes the <b>Y-axis</b> (amplitude).</div>
   <p>Pick an operation and compare the original (grey) to the result (blue).</p>
@@ -362,9 +411,9 @@ svg{display:block; max-width:100%; height:auto;}
   <div class="trap"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Exam trap:</b> <code>f[n−2]</code> shifts <b>right</b>, not left. Minus inside = delay = move toward larger n.</div>
 </section>
 
-<!-- 7 -->
-<section id="s7">
-  <h2><span class="num">7.</span> Unit Sample / Delta Signal δ[n]</h2>
+<!-- 11 -->
+<section id="s11">
+  <h2><span class="num">11.</span> Unit Sample / Delta Signal δ[n]</h2>
   <p>A single spike at 0 — the simplest possible signal, and the building block of <strong>every</strong> signal.</p>
   <div class="formula">δ[n] = 1  when n = 0
 δ[n] = 0  otherwise</div>
@@ -372,14 +421,14 @@ svg{display:block; max-width:100%; height:auto;}
   <div class="widget" id="w7"></div>
   <div class="example">Example from the notes: <code>δ[n+1] + 3δ[n] + δ[n−1] + (−2)δ[n−2]</code> — each term is one spike at a position, scaled by a number. Press the preset to load it.</div>
   <p>This "every signal is a stack of shifted spikes" idea is the <strong>building-block (sifting) property</strong>, and it is what makes the delta so important. Picture a signal as a row of values; each value is simply one impulse sitting at that index, scaled by that value. So <em>any</em> input is just a weighted sum of deltas.</p>
-  <p>Now the payoff: if a system is linear and time-invariant, feeding it one impulse gives a fixed output called the <strong>impulse response</strong> <code>h[n]</code>. Because the input is a sum of shifted impulses, the output is the same sum of shifted impulse responses. Measure how the system answers a single spike and you can predict its answer to <em>everything</em> — that summation <em>is</em> convolution (<a class="xref" href="#s10">Section 10</a>).</p>
-  <div class="hook"><b>Why it matters:</b> If you know how a system reacts to <b>one</b> spike, you can predict its output for <b>any</b> input. That reaction is the <i>impulse response</i> — the heart of convolution (<a class="xref" href="#s10">Section 10</a>).</div>
+  <p>Now the payoff: if a system is linear and time-invariant, feeding it one impulse gives a fixed output called the <strong>impulse response</strong> <code>h[n]</code>. Because the input is a sum of shifted impulses, the output is the same sum of shifted impulse responses. Measure how the system answers a single spike and you can predict its answer to <em>everything</em> — that summation <em>is</em> convolution (<a class="xref" href="#s14">Section 14</a>).</p>
+  <div class="hook"><b>Why it matters:</b> If you know how a system reacts to <b>one</b> spike, you can predict its output for <b>any</b> input. That reaction is the <i>impulse response</i> — the heart of convolution (<a class="xref" href="#s14">Section 14</a>).</div>
   <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/" target="_blank" rel="noopener">MIT OCW 6.003 — Signals &amp; Systems</a> · <a href="https://en.wikipedia.org/wiki/Dirac_delta_function" target="_blank" rel="noopener">Impulse / Dirac delta (Wikipedia)</a></p>
 </section>
 
-<!-- 8 -->
-<section id="s8">
-  <h2><span class="num">8.</span> Step Signal U[n]</h2>
+<!-- 12 -->
+<section id="s12">
+  <h2><span class="num">12.</span> Step Signal U[n]</h2>
   <p>A signal that is "off," then turns <strong>on and stays on</strong>.</p>
   <div class="formula">U[n] = 0  when n &lt; 0
 U[n] = 1  when n ≥ 0</div>
@@ -392,9 +441,9 @@ U[n] − U[n−1] = δ[n]                (the difference of a step = one spike)<
   <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://en.wikipedia.org/wiki/Heaviside_step_function" target="_blank" rel="noopener">Unit step function (Wikipedia)</a></p>
 </section>
 
-<!-- 9 -->
-<section id="s9">
-  <h2><span class="num">9.</span> Feedback Loop &amp; Geometric Series</h2>
+<!-- 13 -->
+<section id="s13">
+  <h2><span class="num">13.</span> Feedback Loop &amp; Geometric Series</h2>
   <p>A feedback system feeds its output back into its input, multiplied by a relay factor <strong>R</strong>. The input keeps echoing back, each time smaller — like sound echoing in a room.</p>
   <div class="formula">x + Y·R = Y   →   Y(1 − R) = x   →   Y = x / (1 − R) = x·(1 + R + R² + R³ + …)</div>
   <p>Drag <b>R</b>. The bars are successive echoes; the running total converges to <code>x/(1−R)</code>.</p>
@@ -407,21 +456,21 @@ U[n] − U[n−1] = δ[n]                (the difference of a step = one spike)<
 </section>
 
 <div class="part">
-  <div class="kicker">Part C</div>
+  <div class="kicker">Part D</div>
   <h2>Convolution &amp; Filtering</h2>
   <p>The single operation behind blur, sharpen, edge-detection and neural networks: slide a small filter over a signal or image and combine.</p>
 </div>
 
-<!-- 10 -->
-<section id="s10">
-  <h2><span class="num">10.</span> Convolution (the core concept)</h2>
+<!-- 14 -->
+<section id="s14">
+  <h2><span class="num">14.</span> Convolution (the core concept)</h2>
   <p><strong>Convolution = slide one signal over another and measure how much they overlap at each position.</strong> It's how every filter — blur, sharpen, edge-detect, and every conv-net layer — actually works.</p>
   <div class="formula">Continuous:  (f * g)(t) = ∫ f(τ)·g(t − τ) dτ
 Discrete:    y[n] = Σ x[k]·h[n − k]      x = input,  h = kernel/filter,  y = output</div>
   <p>The intuition: at each position, the kernel asks <em>“how much of my shape is present in the signal right here?”</em> Line the two up, multiply point-by-point, add it all into one number, then shift by one and repeat. Where the signal locally matches the kernel the sum is large; where it doesn't, the products cancel toward zero. That single multiply-and-add, swept across every position, is the whole operation.</p>
   <p>Press <b>Step <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none;margin:0 0 0 .15em"><path d="M7 4v16l13-8z"/></svg></b> to slide the flipped kernel one position at a time. Each output value is the sum of the aligned products.</p>
   <div class="widget" id="w10"></div>
-  <div class="trap"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Why the kernel "flips":</b> the <code>h[n−k]</code> term reverses the kernel by 180° before sliding (note the minus). The flip is what makes convolution <b>commutative</b> (<code>f∗g = g∗f</code>) and associative — the properties that let filters be reordered and combined. Slide <i>without</i> flipping and you get <b>cross-correlation</b> instead; that's actually what deep-learning "conv" layers compute, and it doesn't matter there because the kernel weights are learned (they'd just learn the mirror). For the symmetric kernels of <a class="xref" href="#s11">Section 11</a> the flip changes nothing — but the exam loves to ask <i>why</i> it's there.</div>
+  <div class="trap"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Why the kernel "flips":</b> the <code>h[n−k]</code> term reverses the kernel by 180° before sliding (note the minus). The flip is what makes convolution <b>commutative</b> (<code>f∗g = g∗f</code>) and associative — the properties that let filters be reordered and combined. Slide <i>without</i> flipping and you get <b>cross-correlation</b> instead; that's actually what deep-learning "conv" layers compute, and it doesn't matter there because the kernel weights are learned (they'd just learn the mirror). For the symmetric kernels of <a class="xref" href="#s15">Section 15</a> the flip changes nothing — but the exam loves to ask <i>why</i> it's there.</div>
   <p><strong>Edges:</strong> near the start and end the kernel hangs off the signal, so you must decide what's "outside" — pad with zeros, repeat the edge value, or wrap around. Different choices give slightly different border pixels.</p>
   <h3>Fast trick — the diagonal table</h3>
   <p>Convolving two short lists = multiplying polynomials. Build a multiply table, then sum the diagonals.</p>
@@ -430,9 +479,9 @@ Discrete:    y[n] = Σ x[k]·h[n − k]      x = input,  h = kernel/filter,  y =
   <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://www.youtube.com/watch?v=KuXjwB4LzSA" target="_blank" rel="noopener">3Blue1Brown — “But what is a convolution?”</a> · <a href="https://en.wikipedia.org/wiki/Convolution" target="_blank" rel="noopener">Convolution (Wikipedia)</a></p>
 </section>
 
-<!-- 11 -->
-<section id="s11">
-  <h2><span class="num">11.</span> Image Convolution Kernels (blur / sharpen / edge)</h2>
+<!-- 15 -->
+<section id="s15">
+  <h2><span class="num">15.</span> Image Convolution Kernels (blur / sharpen / edge)</h2>
   <p>A 2-D kernel is a tiny weight grid swept over every pixel. At each spot, multiply the 3×3 neighborhood by the weights and add them up — that sum is the new center pixel. Pick a kernel and <b>hover</b> any output cell to see its math.</p>
   <div class="widget" id="w11"></div>
   <div class="grid2">
@@ -456,22 +505,22 @@ Discrete:    y[n] = Σ x[k]·h[n − k]      x = input,  h = kernel/filter,  y =
   <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://setosa.io/ev/image-kernels/" target="_blank" rel="noopener">Explained Visually — Image Kernels</a> · <a href="https://cs231n.github.io/convolutional-networks/" target="_blank" rel="noopener">Stanford CS231n — Convolutional Networks</a></p>
 </section>
 
-<!-- 11b -->
-<section id="s11b">
-  <h2><span class="num">11b.</span> 2-D Convolution, Step by Step (9×9 ⊛ 3×3)</h2>
-  <p>The same multiply-add from <a class="xref" href="#s11">Section 11</a>, walked through on a full <strong>9×9 image</strong>. The 3×3 kernel sits over one neighbourhood, multiplies each pixel by its weight, and the total becomes <em>one</em> output pixel. Then it slides one step right and repeats — across, then down.</p>
+<!-- 16 -->
+<section id="s16">
+  <h2><span class="num">16.</span> 2-D Convolution, Step by Step (9×9 ⊛ 3×3)</h2>
+  <p>The same multiply-add from <a class="xref" href="#s15">Section 15</a>, walked through on a full <strong>9×9 image</strong>. The 3×3 kernel sits over one neighbourhood, multiplies each pixel by its weight, and the total becomes <em>one</em> output pixel. Then it slides one step right and repeats — across, then down.</p>
   <p>Press <b>Step ▶</b> to walk the window cell by cell (or hover any output cell). The blue box on the left is the current 3×3 window; the matching output cell lights up on the right.</p>
   <div class="widget" id="w11b"></div>
   <p>The default <strong>edge-detect</strong> kernel sums to 0, so flat regions of the image come out black and only the borders of the shape light up — exactly the edge it was built to find. Border pixels reuse the nearest edge value (<strong>padding</strong>) so the window always has 9 inputs.</p>
   <div class="hook"><b>Memory hook:</b> Output pixel = Σ (window × kernel). Slide → repeat. A kernel summing to <b>0</b> erases flat areas and keeps edges.</div>
 </section>
 
-<!-- 11c -->
-<section id="s11c">
-  <h2><span class="num">11c.</span> Spatial Filters: Mean / Median / Max</h2>
+<!-- 17 -->
+<section id="s17">
+  <h2><span class="num">17.</span> Spatial Filters: Mean / Median / Max</h2>
   <p>A <strong>spatial filter</strong> replaces the centre pixel using its 3×3 neighbourhood — but not every filter is a weighted sum. These <em>order-statistic</em> filters pick a value from the sorted window instead:</p>
   <ul>
-    <li><strong>Mean</strong> — the average. Smooths noise, but also <em>blurs edges</em> (it's the blur kernel of <a class="xref" href="#s11">Section 11</a>).</li>
+    <li><strong>Mean</strong> — the average. Smooths noise, but also <em>blurs edges</em> (it's the blur kernel of <a class="xref" href="#s15">Section 15</a>).</li>
     <li><strong>Median</strong> — the middle value after sorting. <strong>Removes salt-and-pepper noise</strong> beautifully while keeping edges sharp, because a lone black/white spike is thrown out, not averaged in.</li>
     <li><strong>Max / Min</strong> — the brightest / darkest neighbour. Max grows bright regions (dilation); Min grows dark ones (erosion).</li>
   </ul>
@@ -480,55 +529,26 @@ Discrete:    y[n] = Σ x[k]·h[n − k]      x = input,  h = kernel/filter,  y =
   <div class="hook"><b>Memory hook:</b> Mean blurs; <b>Median kills specks</b> and keeps edges; Max/Min grow bright/dark blobs.</div>
 </section>
 
-<!-- 11d -->
-<section id="s11d">
-  <h2><span class="num">11d.</span> Frequency View: Low-pass vs High-pass</h2>
+<!-- 18 -->
+<section id="s18">
+  <h2><span class="num">18.</span> Frequency View: Low-pass vs High-pass</h2>
   <p>Every filter can be read in terms of <strong>frequency</strong>. <strong>Low frequency</strong> = slow, smooth change (flat walls, gentle gradients); <strong>high frequency</strong> = rapid change over a tiny distance (edges, fine texture, noise).</p>
   <table>
     <tr><th>You want to keep…</th><th>Use a…</th><th>Example kernel</th><th>Weights</th></tr>
     <tr><td>Smooth tones (low freq)</td><td><b>Low-pass</b> filter → blur</td><td>Gaussian / box average</td><td>sum to <b>1</b></td></tr>
     <tr><td>Edges &amp; detail (high freq)</td><td><b>High-pass</b> filter → sharpen / edge</td><td>Laplacian / sharpen</td><td>sum to <b>0</b></td></tr>
   </table>
-  <p>This is why the kernels of <a class="xref" href="#s11">Section 11</a> behave the way they do: a blur is a <strong>low-pass</strong> filter (it lets the smooth parts through and removes the fast wiggles), while edge-detect and sharpen are <strong>high-pass</strong> (they throw away the flat background and keep only the rapid changes). Sharpening = original + a dose of the high-pass result.</p>
+  <p>This is why the kernels of <a class="xref" href="#s15">Section 15</a> behave the way they do: a blur is a <strong>low-pass</strong> filter (it lets the smooth parts through and removes the fast wiggles), while edge-detect and sharpen are <strong>high-pass</strong> (they throw away the flat background and keep only the rapid changes). Sharpening = original + a dose of the high-pass result.</p>
   <div class="hook"><b>Memory hook:</b> Blur = low-pass (weights sum to 1, keep smooth). Edge/Sharpen = high-pass (weights sum to 0, keep change).</div>
 </section>
 
-<!-- 12 -->
-<section id="s12">
-  <h2><span class="num">12.</span> Neuron = Weighted Sum</h2>
-  <p>A single neuron does exactly what a convolution tap (<a class="xref" href="#s10">Section 10</a>) does: multiply each input by a learned weight, add them up, add a bias. Stack these and you get a neural network; slide a tiny one over an image and you get a <strong>convolutional</strong> network. This is the link between classic DSIP and modern AI image processing: the hand-designed kernels of <a class="xref" href="#s11">Section 11</a> become weights the network <em>learns</em> for itself.</p>
+<!-- 19 -->
+<section id="s19">
+  <h2><span class="num">19.</span> Neuron = Weighted Sum</h2>
+  <p>A single neuron does exactly what a convolution tap (<a class="xref" href="#s14">Section 14</a>) does: multiply each input by a learned weight, add them up, add a bias. Stack these and you get a neural network; slide a tiny one over an image and you get a <strong>convolutional</strong> network. This is the link between classic DSIP and modern AI image processing: the hand-designed kernels of <a class="xref" href="#s15">Section 15</a> become weights the network <em>learns</em> for itself.</p>
   <div class="formula">output = Σ (Wᵢ · Xᵢ) + b</div>
   <div class="widget" id="w12"></div>
   <div class="hook"><b>Memory hook:</b> Convolution kernel ≈ a neuron's weights slid across the image. Same multiply-add, repeated everywhere.</div>
-</section>
-
-<div class="part">
-  <div class="kicker">Part D</div>
-  <h2>Storage &amp; Data Rates</h2>
-  <p>Putting sampling and bit depth together to answer the practical exam question: how many bytes does this audio or image actually cost?</p>
-</div>
-
-<!-- 13 -->
-<section id="s13">
-  <h2><span class="num">13.</span> Audio Data-Rate Calculator</h2>
-  <p>Storage per second = samples/sec × bytes/sample. Slide the controls to see the cost.</p>
-  <div class="widget" id="w13"></div>
-  <div class="formula">bytes/sec = sample_rate × (bits ÷ 8)
-8000 samples × 16 bit = 8000 × 2 bytes = 16 KB/s
-8000 samples × 8 bit  = 8000 × 1 byte  = 8 KB/s</div>
-  <div class="hook"><b>Memory hook:</b> Halve the bit depth → halve the file. Same for the sample rate.</div>
-</section>
-
-<!-- 14 -->
-<section id="s14">
-  <h2><span class="num">14.</span> Image Size / Bit-Budget Calculator</h2>
-  <p>An RGB image needs width × height × 3 values. Given a fixed byte budget, how many bits per value can you afford?</p>
-  <div class="widget" id="w14"></div>
-  <div class="formula">values = W × H × channels
-640 × 480 × 3 = 921,600 values
-budget 256,000 bytes × 8 = 2,048,000 bits
-2,048,000 ÷ 921,600 ≈ 2.22 → 2 bits per value</div>
-  <div class="hook"><b>Memory hook:</b> Always convert <b>bytes → bits</b> (×8) before dividing by the number of values.</div>
 </section>
 
 <div class="part">
@@ -537,12 +557,12 @@ budget 256,000 bytes × 8 = 2,048,000 bits
   <p>Remapping pixel brightness — point operations, normalization and gamma — and where every topic sits on the camera-to-eye pipeline.</p>
 </div>
 
-<!-- 15 -->
-<section id="s15">
-  <h2><span class="num">15.</span> Intensity Transform S = T(r)</h2>
-  <p>These are <strong>point operations</strong>: each pixel's new value depends only on its own old intensity <code>r</code>, run through a transfer function <code>T</code> — neighbours are ignored (unlike the kernels of <a class="xref" href="#s11">Section 11</a>). The shape of the curve <em>is</em> the operation. Pick a preset and read the shape.</p>
+<!-- 20 -->
+<section id="s20">
+  <h2><span class="num">20.</span> Intensity Transform S = T(r)</h2>
+  <p>These are <strong>point operations</strong>: each pixel's new value depends only on its own old intensity <code>r</code>, run through a transfer function <code>T</code> — neighbours are ignored (unlike the kernels of <a class="xref" href="#s15">Section 15</a>). The shape of the curve <em>is</em> the operation. Pick a preset and read the shape.</p>
   <p>The two everyday ones: <strong>Brightness</strong> just <em>adds</em> a constant to every pixel — <code>S = r + k</code>. The whole curve shifts up (brighter) or down (darker); values that run past 0 or 255 simply <strong>clip</strong>. <strong>Contrast</strong> instead <em>tilts</em> the line around mid-grey (128): <code>S = (r − 128)·g + 128</code>. A steeper slope <code>g</code> pushes darks darker and brights brighter so they separate more; a shallow slope flattens everything toward grey. Watch the strip beside the curve to <em>see</em> the effect on a real grey ramp, not just the line.</p>
-  <p>Beyond these, two non-linear curves are exam favourites. A <strong>log transform</strong> <code>S = c·log(1 + r)</code> stretches the dark end and compresses the bright end, pulling faint detail out of shadows. A <strong>power-law (gamma) transform</strong> <code>S = c·r^γ</code> does the same job with a tunable strength — and is exactly the gamma curve of <a class="xref" href="#s17">Section 17</a>. Stretching a narrow band of inputs across the full output range is called <strong>contrast stretching</strong>.</p>
+  <p>Beyond these, two non-linear curves are exam favourites. A <strong>log transform</strong> <code>S = c·log(1 + r)</code> stretches the dark end and compresses the bright end, pulling faint detail out of shadows. A <strong>power-law (gamma) transform</strong> <code>S = c·r^γ</code> does the same job with a tunable strength — and is exactly the gamma curve of <a class="xref" href="#s23">Section 23</a>. Stretching a narrow band of inputs across the full output range is called <strong>contrast stretching</strong>.</p>
   <div class="widget" id="w15"></div>
   <table>
     <tr><th>Preset</th><th>T(r)</th><th>Effect</th></tr>
@@ -554,22 +574,22 @@ budget 256,000 bytes × 8 = 2,048,000 bits
   <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://www.imageprocessingplace.com/" target="_blank" rel="noopener">Gonzalez &amp; Woods — Digital Image Processing (ch.3)</a></p>
 </section>
 
-<!-- 16 -->
-<section id="s16">
-  <h2><span class="num">16.</span> Normalization / Requantization</h2>
+<!-- 21 -->
+<section id="s21">
+  <h2><span class="num">21.</span> Normalization / Requantization</h2>
   <p>Stretch any range of raw values into a clean 0 … (2^bit − 1) range — used to fit data into a fixed bit depth.</p>
   <div class="formula">S = ((f − f_min) / (f_max − f_min)) × (2^bit − 1)</div>
   <p>This is <strong>min–max contrast stretching</strong>: find the darkest and brightest values actually present, map the darkest to 0 and the brightest to the maximum, and spread everything in between. A washed-out image whose values only span 90–160 gets re-stretched across the full 0–255, restoring punch. It's also how you re-fit data into a chosen <strong>bit depth</strong> (<a class="xref" href="#s4">Section 4</a>) — the <code>2^bit − 1</code> term sets the new ceiling. The "min" and "max" usually come from reading the image's <strong>histogram</strong>.</p>
-  <p>Drag a raw value and the output range; see where it lands.</p>
+  <p>Below, an image whose pixels are cramped into a narrow band. Drag the <strong>f_min / f_max</strong> window onto that band (and the output bit depth) and watch the input histogram stretch to fill the whole range.</p>
   <div class="widget" id="w16"></div>
   <div class="hook"><b>Memory hook:</b> Subtract the min, divide by the span (0–1), then scale up to the new max. "Shift, squeeze, stretch."</div>
   <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://en.wikipedia.org/wiki/Normalization_(image_processing)" target="_blank" rel="noopener">Image normalization (Wikipedia)</a></p>
 </section>
 
-<!-- 16b -->
-<section id="s16b">
-  <h2><span class="num">16b.</span> Histogram Equalization</h2>
-  <p>Min–max stretching (<a class="xref" href="#s16">Section 16</a>) only cares about the darkest and brightest values. <strong>Histogram equalization</strong> is smarter: it looks at <em>how many</em> pixels sit at each value and spreads the <strong>crowded</strong> values apart, so a dull image where everything clusters in a narrow band gets its tones spread evenly across the full 0 … 255 range.</p>
+<!-- 22 -->
+<section id="s22">
+  <h2><span class="num">22.</span> Histogram Equalization</h2>
+  <p>Min–max stretching (<a class="xref" href="#s21">Section 21</a>) only cares about the darkest and brightest values. <strong>Histogram equalization</strong> is smarter: it looks at <em>how many</em> pixels sit at each value and spreads the <strong>crowded</strong> values apart, so a dull image where everything clusters in a narrow band gets its tones spread evenly across the full 0 … 255 range.</p>
   <p>The trick is the <strong>cumulative histogram (CDF)</strong> — a running total of pixel counts. Use it as the transfer curve: <code>S = round( CDF(r) × (L−1) )</code>. Where many pixels pile up, the CDF rises steeply, so those values get pushed far apart (more contrast); where few pixels live, the CDF is flat and they barely move.</p>
   <div class="widget" id="w16b"></div>
   <p>Result: the output histogram looks <em>flatter and wider</em> than the input, and detail hidden in crowded brightness regions becomes visible. (It can also exaggerate noise — that's the trade-off.)</p>
@@ -577,9 +597,9 @@ budget 256,000 bytes × 8 = 2,048,000 bits
   <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://en.wikipedia.org/wiki/Histogram_equalization" target="_blank" rel="noopener">Histogram equalization (Wikipedia)</a> · <a href="https://www.imageprocessingplace.com/" target="_blank" rel="noopener">Gonzalez &amp; Woods — Digital Image Processing (ch.3)</a></p>
 </section>
 
-<!-- 17 -->
-<section id="s17">
-  <h2><span class="num">17.</span> Gamma Correction</h2>
+<!-- 23 -->
+<section id="s23">
+  <h2><span class="num">23.</span> Gamma Correction</h2>
   <p>Displays and eyes are non-linear, so intensities are reshaped by a power curve before display. Drag γ and watch both the curve and the gradient strip change.</p>
   <div class="formula">S = a · r^(1/γ)      (r normalized to 0…1)</div>
   <p><strong>The easy way to picture it.</strong> Think of the 256 brightness codes as a limited budget. A straight (linear) line spends them evenly — but your eye barely notices the difference between two bright codes, so half of them are wasted. Gamma <em>bends</em> the line so more codes land in the dark region the eye actually scrutinises. Encoding raises darks up the scale (giving them room), and the display later pushes them back down — so the picture looks right while the shadows keep their detail.</p>
@@ -591,12 +611,12 @@ budget 256,000 bytes × 8 = 2,048,000 bits
   <p class="seealso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Go deeper: <a href="https://www.cambridgeincolour.com/tutorials/gamma-correction.htm" target="_blank" rel="noopener">Cambridge in Colour — Understanding Gamma</a> · <a href="https://en.wikipedia.org/wiki/Gamma_correction" target="_blank" rel="noopener">Gamma correction (Wikipedia)</a></p>
 </section>
 
-<!-- 18 -->
-<section id="s18">
-  <h2><span class="num">18.</span> The Imaging Pipeline</h2>
+<!-- 24 -->
+<section id="s24">
+  <h2><span class="num">24.</span> The Imaging Pipeline</h2>
   <p>Every concept above lives somewhere on this path from scene to perception. Use it as a one-glance revision map: if you can place each topic on the pipeline and say <em>why</em> it happens there, you understand the course.</p>
   <div class="widget" id="w18"></div>
-  <div class="hook"><b>Big picture:</b> Sampling &amp; quantization happen at the <b>camera</b> (<a class="xref" href="#s2">Section 2</a>); bit-depth/compression at <b>store</b> (<a class="xref" href="#s4">Section 4</a>, <a class="xref" href="#s14">Section 14</a>); gamma at <b>display</b> (<a class="xref" href="#s17">Section 17</a>); and the non-linear <b>eye</b> is why gamma exists at all.</div>
+  <div class="hook"><b>Big picture:</b> Sampling &amp; quantization happen at the <b>camera</b> (<a class="xref" href="#s3">Section 3</a>); bit-depth/compression at <b>store</b> (<a class="xref" href="#s4">Section 4</a>, <a class="xref" href="#s9">Section 9</a>); gamma at <b>display</b> (<a class="xref" href="#s23">Section 23</a>); and the non-linear <b>eye</b> is why gamma exists at all.</div>
 </section>
 
 <div class="part">
@@ -934,7 +954,7 @@ function stem(p,x,y,baseY,r,color){line(p,x,baseY,x,y,color,2);el("circle",{cx:x
  };
  // 6x6 image with a vertical edge: left=100, right=200
  const N=6;const img=[];for(let i=0;i<N;i++){img.push([]);for(let j=0;j<N;j++)img[i].push(j<3?100:200);}
- let curK="edge";
+ let curK="edge",cur=[2,2];
  const br=btnrow(host);
  const kb={};
  Object.keys(kernels).forEach(k=>{kb[k]=btn(br,kernels[k].label,bb=>{curK=k;[...br.children].forEach(c=>c.classList.remove("active"));bb.classList.add("active");draw();});});
@@ -944,19 +964,23 @@ function stem(p,x,y,baseY,r,color){line(p,x,baseY,x,y,color,2);el("circle",{cx:x
   for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){const ii=clamp(i+di,0,N-1),jj=clamp(j+dj,0,N-1);sum+=img[ii][jj]*K.m[di+1][dj+1];}
   return Math.round(sum/K.div);}
  function shade(v){const g=clamp(Math.round(v),0,255);return "rgb("+g+","+g+","+g+")";}
- function draw(hi){s.innerHTML="";
+ function draw(){s.innerHTML="";const ci=cur[0],cj=cur[1];
   txt(s,gx,12,"input",{fill:"#374151","font-weight":"bold"});txt(s,ox,12,"output",{fill:"#374151","font-weight":"bold"});
   for(let i=0;i<N;i++)for(let j=0;j<N;j++){
     el("rect",{x:gx+j*cell,y:gy+i*cell,width:cell-2,height:cell-2,fill:shade(img[i][j]),stroke:"#cbd5e1"},s);
+    txt(s,gx+j*cell+(cell-2)/2,gy+i*cell+(cell-2)/2+3,img[i][j],{"text-anchor":"middle","font-size":11,fill:img[i][j]>127?"#1f2937":"#e5e7eb",style:"pointer-events:none"});
     const ov=conv(i,j);
-    const hov=(hi&&hi[0]===i&&hi[1]===j);
+    const hov=(i===ci&&j===cj);
     const r=el("rect",{x:ox+j*cell,y:gy+i*cell,width:cell-2,height:cell-2,fill:shade(ov),stroke:hov?"#dc2626":"#cbd5e1","stroke-width":hov?2.5:1,style:"cursor:pointer"},s);
-    r.addEventListener("mouseenter",()=>{draw([i,j]);});
+    txt(s,ox+j*cell+(cell-2)/2,gy+i*cell+(cell-2)/2+3,ov,{"text-anchor":"middle","font-size":11,"font-weight":hov?"bold":"normal",fill:clamp(ov,0,255)>127?"#1f2937":"#e5e7eb",style:"pointer-events:none"});
+    r.addEventListener("mouseenter",()=>{cur=[i,j];draw();});
   }
-  if(hi){const K=kernels[curK];let parts=[],sum=0;
-   for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){const ii=clamp(hi[0]+di,0,N-1),jj=clamp(hi[1]+dj,0,N-1);const w=K.m[di+1][dj+1];if(w){parts.push(img[ii][jj]+"×"+w);sum+=img[ii][jj]*w;}}
-   ro.innerHTML="cell ["+hi[0]+","+hi[1]+"]:  ("+parts.join(" + ")+")"+(K.div>1?" ÷"+K.div:"")+" = <span class='hi'>"+Math.round(sum/K.div)+"</span>";
-  } else ro.innerHTML="<span class='dim'>hover an output cell to see its 3×3 weighted sum</span>";
+  const x0=gx+clamp(cj-1,0,N-1)*cell,x1=gx+(clamp(cj+1,0,N-1)+1)*cell;
+  const y0=gy+clamp(ci-1,0,N-1)*cell,y1=gy+(clamp(ci+1,0,N-1)+1)*cell;
+  el("rect",{x:x0,y:y0,width:x1-x0-2,height:y1-y0-2,fill:"none",stroke:"#2563eb","stroke-width":2.5},s);
+  const K=kernels[curK];let parts=[],sum=0;
+  for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){const ii=clamp(ci+di,0,N-1),jj=clamp(cj+dj,0,N-1);const w=K.m[di+1][dj+1];if(w){parts.push(img[ii][jj]+"×"+w);sum+=img[ii][jj]*w;}}
+  ro.innerHTML="cell ["+ci+","+cj+"]:  ("+parts.join(" + ")+")"+(K.div>1?" ÷"+K.div:"")+" = <span class='hi'>"+Math.round(sum/K.div)+"</span> <span class='dim'>· hover any output cell</span>";
  }
  kb[curK].classList.add("active");draw();
 })();
@@ -1024,8 +1048,13 @@ function stem(p,x,y,baseY,r,color){line(p,x,baseY,x,y,color,2);el("circle",{cx:x
  function strip(ctx,fn){for(let x=0;x<240;x++){const r=Math.round(x/239*255);const v=Math.round(fn(r));ctx.fillStyle="rgb("+v+","+v+","+v+")";ctx.fillRect(x,0,1,34);}}
  function draw(mode,k){s.innerHTML="";
   el("rect",{x:pad,y:pad,width:sz,height:sz,fill:"#fff",stroke:"#d1d5db"},s);
+  [0,128,255].forEach(t=>{const gx=pad+(t/255)*sz,gy=pad+sz-(t/255)*sz;
+   line(s,gx,pad,gx,pad+sz,"#f1f5f9",1);line(s,pad,gy,pad+sz,gy,"#f1f5f9",1);
+   line(s,gx,pad+sz,gx,pad+sz+4,"#9ca3af",1);line(s,pad-4,gy,pad,gy,"#9ca3af",1);
+   txt(s,gx,pad+sz+16,t,{"text-anchor":"middle","font-size":10,fill:"#6b7280"});
+   txt(s,pad-7,gy+3,t,{"text-anchor":"end","font-size":10,fill:"#6b7280"});});
   line(s,pad,pad+sz,pad+sz,pad+sz,"#9ca3af",1);line(s,pad,pad,pad,pad+sz,"#9ca3af",1);
-  txt(s,pad+sz/2-20,pad+sz+24,"input r →");txt(s,8,pad+sz/2,"S",{});
+  txt(s,pad+sz/2-20,pad+sz+30,"input r →");txt(s,6,pad-6,"S ↑",{"font-size":11,fill:"#6b7280"});
   line(s,pad,pad+sz,pad+sz,pad,"#e5e7eb",1); // identity reference
   let d="";for(let i=0;i<=255;i++){const S=T(i,mode,k);const X=pad+(i/255)*sz,Y=pad+sz-(S/255)*sz;d+=(i===0?"M":"L")+X+" "+Y+" ";}
   el("path",{d,fill:"none",stroke:"#2563eb","stroke-width":2.5},s);
@@ -1040,17 +1069,52 @@ function stem(p,x,y,baseY,r,color){line(p,x,baseY,x,y,color,2);el("circle",{cx:x
  const cap=document.createElement("div");cap.className="cap";cap.textContent="Faint diagonal = identity (no change). Blue curve = the transform T. The lower strip is the upper grey ramp after T.";host.appendChild(cap);
 })();
 
-/* 16 — normalization */
-(function(){const host=document.getElementById("w16");let f=60,fmin=20,fmax=120,bit=8;
- function up(){const span=(fmax-fmin)||1;const norm=(f-fmin)/span;const S=Math.round(clamp(norm,0,1)*(Math.pow(2,bit)-1));
-  const ro=host.querySelector(".readout")||readout(host);
-  ro.innerHTML="S = ((<span class='hi'>"+f+"</span> − "+fmin+") / ("+fmax+" − "+fmin+")) × (2^"+bit+"−1)\n  = ("+(f-fmin)+" / "+span+") × "+(Math.pow(2,bit)-1)+" = <span class='ok'>"+S+"</span>";}
+/* 16 — normalization as contrast stretching (before / after histograms) */
+(function(){const host=document.getElementById("w16");
+ const NB=32,binW=256/NB;
+ const inCounts=[];for(let b=0;b<NB;b++){const c=(b+0.5)*binW;inCounts.push(Math.round(120*Math.exp(-Math.pow((c-125)/24,2))));}
+ const total=inCounts.reduce((a,b)=>a+b,0)||1;
+ let fmin=85,fmax=165,bit=8;
+ const W=560,H=300;const s=svg(host,W,H);
+ const plotW=224,cw=plotW/NB,bw=cw-1,chartH=92,baseY=132,gxL=44,gxR=312;
+ const ro=readout(host);
+ function g(v){const x=clamp(Math.round(v),0,255);return "rgb("+x+","+x+","+x+")";}
+ function mapS(v){const maxS=Math.pow(2,bit)-1||1,span=(fmax-fmin)||1;return clamp((v-fmin)/span,0,1)*maxS;}
+ function draw(hov){s.innerHTML="";const maxS=Math.pow(2,bit)-1||1;
+  const outCounts=new Array(NB).fill(0),outBin=[];
+  for(let b=0;b<NB;b++){const S=mapS((b+0.5)*binW),ob=clamp(Math.floor(S/(maxS+1)*NB),0,NB-1);outBin.push(ob);outCounts[ob]+=inCounts[b];}
+  const maxC=Math.max.apply(null,inCounts.concat(outCounts))||1;
+  /* input histogram */
+  txt(s,gxL,14,"input histogram — cramped in a narrow band",{fill:"#374151","font-weight":"bold","font-size":12});
+  line(s,gxL,baseY,gxL+plotW,baseY,"#9ca3af",1);
+  [0,64,128,192,255].forEach(t=>{const x=gxL+(t/255)*plotW;line(s,x,baseY,x,baseY+4,"#9ca3af",1);txt(s,x,baseY+15,t,{"text-anchor":"middle","font-size":9,fill:"#6b7280"});});
+  for(let b=0;b<NB;b++){const h=inCounts[b]/maxC*chartH,x=gxL+b*cw;
+    const r=el("rect",{x,y:baseY-h,width:bw,height:h,fill:g((b+0.5)*binW),stroke:hov===b?"#dc2626":"#cbd5e1","stroke-width":hov===b?2:0.5,style:"cursor:pointer"},s);
+    r.addEventListener("mouseenter",()=>draw(b));}
+  [["f_min",fmin],["f_max",fmax]].forEach(m=>{const x=gxL+(m[1]/255)*plotW;el("line",{x1:x,y1:baseY-chartH-4,x2:x,y2:baseY,stroke:"#f59e0b","stroke-width":1.5,"stroke-dasharray":"3 3"},s);txt(s,x,baseY-chartH-7,m[0],{"text-anchor":"middle","font-size":9.5,fill:"#b45309"});});
+  /* output histogram */
+  txt(s,gxR,14,"output histogram — stretched to full range",{fill:"#374151","font-weight":"bold","font-size":12});
+  line(s,gxR,baseY,gxR+plotW,baseY,"#9ca3af",1);
+  [0,maxS].forEach(t=>{const x=gxR+(t/maxS)*plotW;line(s,x,baseY,x,baseY+4,"#9ca3af",1);txt(s,x,baseY+15,Math.round(t),{"text-anchor":"middle","font-size":9,fill:"#6b7280"});});
+  txt(s,gxR+plotW/2,baseY+29,"0 … (2^"+bit+"−1) = "+maxS,{"text-anchor":"middle","font-size":10,fill:"#6b7280"});
+  for(let ob=0;ob<NB;ob++){const h=outCounts[ob]/maxC*chartH,x=gxR+ob*cw,hl=(typeof hov==="number"&&outBin[hov]===ob);
+    el("rect",{x,y:baseY-h,width:bw,height:h,fill:g((ob+0.5)/NB*255),stroke:hl?"#dc2626":"#cbd5e1","stroke-width":hl?2:0.5},s);}
+  /* before / after pixel strips */
+  const sy0=190,sh=26,sx=44,sw=472,sc=sw/total;
+  txt(s,sx,sy0-5,"the pixels — before (dull, low contrast)",{fill:"#374151","font-size":11});
+  let cx=sx;for(let b=0;b<NB;b++){const w=inCounts[b]*sc;if(w>0)el("rect",{x:cx,y:sy0,width:w,height:sh,fill:g((b+0.5)*binW),stroke:hov===b?"#dc2626":"#fff","stroke-width":hov===b?1.5:0.4},s);cx+=w;}
+  const sy1=sy0+sh+20;txt(s,sx,sy1-5,"after stretching — same pixels, full black→white range",{fill:"#374151","font-size":11});
+  cx=sx;for(let b=0;b<NB;b++){const w=inCounts[b]*sc;if(w>0){const S=mapS((b+0.5)*binW);el("rect",{x:cx,y:sy1,width:w,height:sh,fill:g(S/maxS*255),stroke:hov===b?"#dc2626":"#fff","stroke-width":hov===b?1.5:0.4},s);}cx+=w;}
+  /* readout */
+  if(typeof hov==="number"){const c=Math.round((hov+0.5)*binW),S=Math.round(mapS(c));
+    ro.innerHTML="raw f = <span class='hi'>"+c+"</span>:  S = (("+c+" − "+fmin+") / ("+fmax+" − "+fmin+")) × "+maxS+" = <span class='ok'>"+S+"</span>";}
+  else ro.innerHTML="<span class='dim'>Tighten f_min/f_max onto the band → the output histogram fills the whole range. Hover an input bar to see where it lands; drop the bit depth to watch requantization.</span>";
+ }
  const c=ctlRow(host);
- slider(c,"raw f:",0,140,1,f,v=>v,v=>{f=v;up();});
- slider(c,"f_min:",0,60,1,fmin,v=>v,v=>{fmin=v;up();});
- slider(c,"f_max:",80,200,1,fmax,v=>v,v=>{fmax=v;up();});
- slider(c,"out bits:",1,8,1,bit,v=>v,v=>{bit=v;up();});
- up();
+ slider(c,"f_min:",0,120,1,fmin,v=>v,v=>{fmin=v;draw();});
+ slider(c,"f_max:",130,255,1,fmax,v=>v,v=>{fmax=v;draw();});
+ slider(c,"out bits:",1,8,1,bit,v=>v,v=>{bit=v;draw();});
+ draw();
 })();
 
 /* 17 — gamma */
@@ -1112,6 +1176,41 @@ function stem(p,x,y,baseY,r,color){line(p,x,baseY,x,y,color,2);el("circle",{cx:x
  const ro=readout(host);ro.innerHTML="<span class='dim'>A green-filtered cell truly measures G; its R and B are estimated from neighbours (demosaicing). Twice as many G cells → the eye's favourite colour gets the most real samples.</span>";
 })();
 
+/* 5c — image downsampling */
+(function(){const host=document.getElementById("w5c");if(!host)return;
+ const baseN=96,disp=192;
+ const src=new Float64Array(baseN*baseN);
+ for(let y=0;y<baseN;y++)for(let x=0;x<baseN;x++){
+   const dx=(x-baseN/2)/baseN,dy=(y-baseN/2)/baseN;const r2=dx*dx+dy*dy;
+   src[y*baseN+x]=(0.5+0.5*Math.cos(r2*900*Math.PI))*255;}
+ const row=document.createElement("div");row.style.display="flex";row.style.gap="16px";row.style.flexWrap="wrap";host.appendChild(row);
+ function panel(label){const d=document.createElement("div");
+   const t=document.createElement("div");t.style.font="11px sans-serif";t.style.color="#6b7280";t.style.marginBottom="3px";t.textContent=label;
+   const cv=document.createElement("canvas");cv.width=disp;cv.height=disp;cv.style.width=disp+"px";cv.style.maxWidth="46vw";cv.style.borderRadius="6px";cv.style.imageRendering="pixelated";cv.style.display="block";cv.style.border="1px solid #e5e7eb";
+   d.appendChild(t);d.appendChild(cv);row.appendChild(d);return cv.getContext("2d");}
+ const ctxS=panel("source "+baseN+"×"+baseN);
+ const subT=panel("subsample (drop pixels)");const ctxSub=subT;
+ const ctxAvg=panel("average (box pre-filter)");
+ function paint(ctx,vals,n){const px=disp/n;ctx.clearRect(0,0,disp,disp);
+   for(let by=0;by<n;by++)for(let bx=0;bx<n;bx++){const g=Math.round(clamp(vals[by*n+bx],0,255));
+     ctx.fillStyle="rgb("+g+","+g+","+g+")";ctx.fillRect(Math.floor(bx*px),Math.floor(by*px),Math.ceil(px),Math.ceil(px));}}
+ paint(ctxS,src,baseN);
+ function down(f){const n=Math.ceil(baseN/f);
+   const sub=new Float64Array(n*n),avg=new Float64Array(n*n);
+   for(let by=0;by<n;by++)for(let bx=0;bx<n;bx++){const sx=bx*f,sy=by*f;
+     sub[by*n+bx]=src[Math.min(sy,baseN-1)*baseN+Math.min(sx,baseN-1)];
+     let sum=0,cnt=0;for(let dy=0;dy<f;dy++)for(let dx=0;dx<f;dx++){const yy=sy+dy,xx=sx+dx;if(yy<baseN&&xx<baseN){sum+=src[yy*baseN+xx];cnt++;}}
+     avg[by*n+bx]=sum/cnt;}
+   paint(ctxSub,sub,n);paint(ctxAvg,avg,n);return n;}
+ const c=ctlRow(host);const ro=readout(host);
+ function up(f){const n=down(f);
+   ro.innerHTML="factor = <span class='hi'>"+f+"×</span>  →  "+n+"×"+n+" pixels  ("+(Math.round(1000/(f*f))/10)+"% of the original kept)\n"
+     +(f>1?"<span class='hi'>subsample</span> folds the fine rings into fake <span class='hi'>moiré</span>  ·  <span class='ok'>average</span> blurs first, so it stays smooth"
+          :"<span class='ok'>factor 1</span> — full resolution, drag up to shrink");}
+ slider(c,"factor:",1,8,1,4,v=>v+"×",f=>up(f));
+ const cap=document.createElement("div");cap.className="cap";cap.textContent="A zone-plate test pattern (rings get finer toward the edges). Plain subsampling aliases those fine rings; averaging each block first removes them cleanly.";host.appendChild(cap);
+})();
+
 /* 11b — 2-D convolution walkthrough (9x9 ⊛ 3x3) */
 (function(){const host=document.getElementById("w11b");if(!host)return;
  const kernels={
@@ -1153,11 +1252,6 @@ function stem(p,x,y,baseY,r,color){line(p,x,baseY,x,y,color,2);el("circle",{cx:x
   const x0=gx+clamp(cj-1,0,N-1)*cell,x1=gx+(clamp(cj+1,0,N-1)+1)*cell;
   const y0=gy+clamp(ci-1,0,N-1)*cell,y1=gy+(clamp(ci+1,0,N-1)+1)*cell;
   el("rect",{x:x0,y:y0,width:x1-x0-1.5,height:y1-y0-1.5,fill:"none",stroke:"#2563eb","stroke-width":2.5},s);
-  // overlay the kernel weights on the window pixels (the kernel "sitting" on the image)
-  for(let a=0;a<3;a++)for(let b=0;b<3;b++){const i2=ci+a-1,j2=cj+b-1;if(i2>=0&&i2<N&&j2>=0&&j2<N){const w=K.m[a][b];
-    const cx=gx+j2*cell+9,cyy=gy+i2*cell+7;
-    el("rect",{x:cx-8,y:cyy-7,width:17,height:12,rx:3,fill:"#ffffff","fill-opacity":0.88},s);
-    txt(s,cx,cyy+2,(w>0?"+"+w:""+w),{"text-anchor":"middle","font-size":9,"font-weight":"bold",fill:sgn(w)});}}
   // math panel: window ⊙ kernel = products → Σ
   const win=[],prod=[];let sum=0;
   for(let a=0;a<3;a++){win.push([]);prod.push([]);for(let b=0;b<3;b++){const ii=clamp(ci+a-1,0,N-1),jj=clamp(cj+b-1,0,N-1);const v=img[ii][jj],w=K.m[a][b];win[a].push(v);prod[a].push(v*w);sum+=v*w;}}
@@ -1203,8 +1297,10 @@ function stem(p,x,y,baseY,r,color){line(p,x,baseY,x,y,color,2);el("circle",{cx:x
   txt(s,ox,14,(mode==="orig"?"output":mode+" filter")+" →",{fill:"#374151","font-weight":"bold"});
   for(let i=0;i<N;i++)for(let j=0;j<N;j++){
     el("rect",{x:gx+j*cell,y:gy+i*cell,width:cell-1.5,height:cell-1.5,fill:shade(img[i][j]),stroke:"#e5e7eb"},s);
+    txt(s,gx+j*cell+(cell-1.5)/2,gy+i*cell+(cell-1.5)/2+3,img[i][j],{"text-anchor":"middle","font-size":9,fill:img[i][j]>127?"#1f2937":"#e5e7eb",style:"pointer-events:none"});
     const ov=filt(i,j);const hov=(i===ci&&j===cj);
     const r=el("rect",{x:ox+j*cell,y:gy+i*cell,width:cell-1.5,height:cell-1.5,fill:shade(ov),stroke:hov?"#dc2626":"#e5e7eb","stroke-width":hov?2.5:1,style:"cursor:pointer"},s);
+    txt(s,ox+j*cell+(cell-1.5)/2,gy+i*cell+(cell-1.5)/2+3,ov,{"text-anchor":"middle","font-size":9,fill:ov>127?"#1f2937":"#e5e7eb",style:"pointer-events:none"});
     r.addEventListener("mouseenter",()=>{cur=[i,j];draw();});
   }
   const x0=gx+clamp(cj-1,0,N-1)*cell,x1=gx+(clamp(cj+1,0,N-1)+1)*cell;
@@ -1227,20 +1323,23 @@ function stem(p,x,y,baseY,r,color){line(p,x,baseY,x,y,color,2);el("circle",{cx:x
  const outCounts=new Array(L).fill(0);for(let l=0;l<L;l++)outCounts[map[l]]+=counts[l];
  const maxC=Math.max.apply(null,counts.concat(outCounts));
  const W=560,H=300;const s=svg(host,W,H);
- const chartH=110,baseY=130,bw=22,cw=30,gxL=44,gxR=320;
+ const chartH=96,baseY=130,bw=22,cw=30,gxL=44,gxR=320;
  const ro=readout(host);
  function g8(l){const v=Math.round(l/(L-1)*255);return "rgb("+v+","+v+","+v+")";}
  function chart(x0,title,cnt,withCdf,hov){
    txt(s,x0,14,title,{fill:"#374151","font-weight":"bold","font-size":12});
    line(s,x0-6,baseY,x0+L*cw,baseY,"#9ca3af",1);
+   if(withCdf){const xr=x0+L*cw;
+     [0,0.5,1].forEach(t=>{const y=baseY-t*chartH;el("line",{x1:x0,y1:y,x2:xr,y2:y,stroke:"#dbeafe","stroke-width":1,"stroke-dasharray":t?"3 3":"0"},s);
+       line(s,xr,y,xr+4,y,"#93c5fd",1);txt(s,xr+7,y+3,t.toFixed(1),{"font-size":9,fill:"#2563eb"});});
+     txt(s,x0,26,"CDF (blue) = mapping curve · right axis 0→1",{fill:"#2563eb","font-size":10});}
    for(let l=0;l<L;l++){const h=maxC?cnt[l]/maxC*chartH:0;const x=x0+l*cw;
      const r=el("rect",{x,y:baseY-h,width:bw,height:h,fill:g8(l),stroke:hov===l?"#dc2626":"#94a3b8","stroke-width":hov===l?2.5:1},s);
      if(withCdf){r.style.cursor="pointer";r.addEventListener("mouseenter",()=>draw(l));}
      txt(s,x+bw/2,baseY+14,l,{"text-anchor":"middle","font-size":10,fill:"#6b7280"});}
    if(withCdf){let d="";for(let l=0;l<L;l++){const x=x0+l*cw+bw/2,y=baseY-cdf[l]*chartH;d+=(l===0?"M":"L")+x+" "+y+" ";}
      el("path",{d,fill:"none",stroke:"#2563eb","stroke-width":2},s);
-     for(let l=0;l<L;l++)el("circle",{cx:x0+l*cw+bw/2,cy:baseY-cdf[l]*chartH,r:2.5,fill:"#2563eb"},s);
-     txt(s,x0,baseY-chartH-4,"CDF (blue) = the mapping curve",{fill:"#2563eb","font-size":10});}
+     for(let l=0;l<L;l++)el("circle",{cx:x0+l*cw+bw/2,cy:baseY-cdf[l]*chartH,r:2.5,fill:"#2563eb"},s);}
  }
  function strips(hov){const y0=180,sh=30,sx=44,sw=480,sc=sw/total;
    txt(s,sx,y0-6,"the pixels — before",{fill:"#374151","font-size":11});
